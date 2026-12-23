@@ -1,0 +1,212 @@
+\chapter{Section 1. Introduction and main results}
+
+\setnodenum{(1.4)}
+\begin{formula}\label{fml:Delta}
+A displayed formula of Section 1 outside the statements:
+\begin{equation}\tag{1.4}\label{eq:Delta}
+\Delta(\eps,\epsp,\eta)=\det\partial_\alpha\bigl(A^u-A^s\bigr)\Big|_{\alpha=0}.
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Theorem 1}
+
+\setnodenum{(1.5)}
+\begin{formula}\label{fml:mu-M}
+A displayed formula of Section 1 outside the statements:
+\begin{equation}\tag{1.5}\label{eq:mu-M}
+\mu=\frac{\epsp}{Jg^2},\qquad M(\theta)=m(2\theta),
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Theorem 1}
+
+\setnodenum{(1.6)}
+\begin{formula}\label{fml:Af-pf}
+A displayed formula of Section 1 outside the statements:
+\begin{equation}\tag{1.6}\label{eq:Af-pf}
+\begin{gathered}
+A_f=\frac{d^2}{d\alpha_1^2}\biggl[\frac1{2\pi}\int_0^{2\pi}f(\alpha_1,\alpha_2)\,d\alpha_2\biggr]_{\alpha_1=0}
+=-\sum_jj^2\fc f{j,0},\\
+p_f(\theta)=\frac{f(0,\theta)-f(0,\theta+\pi)}2 .
+\end{gathered}
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Theorem 1, Proposition 2.1}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.theorem_1}, with $c_0=4$ instead of $148$ (\leanname{Separatrix.Dynamics.Theorem1Statement}),
+for the trajectories of the Hamiltonian system (1.1) (\leanname{Separatrix.Dynamics.IsWuTraj}, \leanname{Separatrix.Dynamics.IsWsTraj}) and
+the splitting (1.4) of the actions (1.3) (\leanname{Separatrix.Dynamics.splitDet}). The first claim, existence and uniqueness of
+the trajectories and convergence of the integrals, is \leanname{Separatrix.Dynamics.TrajClaim}; the second, that the
+manifolds near the section are graphs, is \leanname{Separatrix.Dynamics.GraphClaim}; the third, formula (1.7), is
+\leanname{Separatrix.Dynamics.SplitClaim}. The conditions $\bom_1\ne0$ and zero mean of $f$ are not used. Remark~1.3 (all
+$\eps$ with $e^{-\pi/(4h)}\le|\eps|/(Jg^2)\le h^{3P+2}$, $P=2$) is \leanname{Separatrix.Main.remark_1_3}, and the first-order
+formula for $\epsp\to0$ is \leanname{Separatrix.Main.first_order_asymptotics}. With the constant of the paper: \leanname{Separatrix.Main.theorem_1_paper}. An addition to the paper: the theorem holds for every $c>1/2$, \leanname{Separatrix.Main.theorem_1_sharp}, and this bound is exact, \leanname{Separatrix.Main.theorem_1_iff}}
+\setnodenum{1}
+\begin{theorem}[general case]\label{thm:main}
+\lean{Separatrix.Main.theorem_1, Separatrix.Main.theorem_1_paper, Separatrix.Main.theorem_1_sharp, Separatrix.Main.theorem_1_iff, Separatrix.Main.remark_1_3, Separatrix.Main.first_order_asymptotics}\leanok
+\uses{fml:Delta,fml:mu-M,fml:Af-pf,def:G}
+Let $f(\alpha_1,\alpha_2)$ and $m(\theta)$ be real even trigonometric polynomials with zero
+mean, $J,g>0$, $\bom_1\bom_2\ne0$. There is an absolute constant $c_0$ (one can take $c_0=148$)
+such that for every fixed $c>c_0$ the following holds. For $\eps=\eta^c$ and $\eta$ small
+enough, the manifolds near the section $\varphi=\pi$ are graphs and the
+determinant~\eqref{eq:Delta} is defined. As $\eta\to0$,
+\begin{equation}\tag{1.7}\label{eq:main}
+\Delta(\eta^c,\epsp,\eta)=\Bigl[-\frac{8|\bom_2|}{g^3}\,A_f\,G_{M,p_f}(\mu)+o(1)\Bigr]\,
+\eta^{2c-\frac12}\exp\Bigl[-\frac{\pi|\bom_2|}{2g\sqrt\eta}\Bigr]
+\end{equation}
+uniformly in $\epsp$ in any compact subset of $\RR$. Here $\mu$, $M$, $A_f$ and $p_f$ are
+defined by~\eqref{eq:mu-M} and~\eqref{eq:Af-pf}, and the function $G_{M,p}$ by
+Definition~\ref{def:G} below.
+\end{theorem}
+\bpinfo{4}{Theorem 1}{formula (1.4), formula (1.5), formula (1.6), Definition 1.1}{---}{formula (2.1), Proposition 2.1, formula (2.6)}{---}
+
+\setlean{definitions \leanname{Yhat}, \leanname{Qhat}, \leanname{Ehat}, \leanname{Gfun}
+(\texttt{Separatrix/Borel/Defs.lean})}
+\setnodenum{1.1}
+\begin{definition}\label{def:G}
+\lean{Separatrix.Borel.Gfun}\leanok
+Let $M$ be a real even trigonometric polynomial with zero mean and period $\pi$, and let $p$ be
+a real even trigonometric polynomial containing only odd harmonics. For $n\in2\ZZ$ and $j\ge1$
+define the functions $\hY^{[n]}_{(j)}(s)$ recursively:
+\begin{gather}
+\hY^{[n]}_{(1)}(s)=\frac{n^2\,\fc Mn}{(n-s)^4}\quad(n\ne0),\qquad \hY^{[0]}_{(1)}=0, \tag{1.8}\label{eq:Y1}\\
+\hY^{[n]}_{(j)}(s)=\frac1{(n-s)^4}\int_0^s(n-t)^2\,\hQ^{[n]}_{(j)}(t)\,dt\qquad(j\ge2), \tag{1.9}\label{eq:Yj}\\
+\hQ^{[n]}_{(j)}(t)=\frac12\sum_{\substack{n_1+n_2=n\\ j_1+j_2=j}}\int_0^t
+\bigl[(n_1-u)-(n_2-t+u)\bigr]^2\,\hY^{[n_1]}_{(j_1)}(u)\,\hY^{[n_2]}_{(j_2)}(t-u)\,du . \tag{1.10}\label{eq:Qj}
+\end{gather}
+Let $*$ denote the convolution $(a*b)(s)=\int_0^sa(t)\,b(s-t)\,dt$. Set
+$\hE^{[0]}_{(0)}(s)=s$, $\hE^{[n]}_{(0)}=0$ for $n\ne0$, and for $j\ge1$
+\begin{equation}\tag{1.11}\label{eq:E}
+\hE^{[n]}_{(j)}=\sum_{r=1}^{j}\ \sum_{\substack{n_1+\dots+n_r=n\\ j_1+\dots+j_r=j}}
+\frac{s^{r+1}}{r!}*\hY^{[n_1]}_{(j_1)}*\dots*\hY^{[n_r]}_{(j_r)} ,
+\end{equation}
+where $n_i\in2\ZZ$, $j_i\ge1$. Finally,
+\begin{equation}\tag{1.12}\label{eq:G}
+G_{M,p}(\mu)=4\pi\sum_{j\ge0}\mu^j\sum_k\fc pk\,\hE^{[1-k]}_{(j)}(1).
+\end{equation}
+\end{definition}
+\bpinfo{2}{Definition 1.1}{---}{---}{---}{---}
+
+\setlean{the series $x=\xi-Y^\pm$ with $Y^\pm$ of (11.13), built from the Laplace transforms of
+$\hY$, satisfies (1.13) for both signs: \leanname{Separatrix.Laplace.LapT.eq_11_15} (the same equation
+as (11.15)); the equation in the Borel variable is in \texttt{Borel/Lift.lean}. The formal solution
+$x=\xi-Y$, $Y=O(1/\xi)$, exists and is unique if and only if $M$ has zero mean
+(\leanname{Separatrix.FormalNewton.existsUnique_formalSol_iff}); if $M$ also has period $\pi$, then
+$\hY$ and $\hE$ are the Borel transforms of $Y$ and $x^{-2}$
+(\leanname{Separatrix.FormalNewton.formal_newton})}
+\setnodenum{(1.13)}
+\begin{formula}\label{fml:newton}
+\lean{Separatrix.Laplace.LapT.eq_11_15}\leanok
+A displayed formula of Section 1 outside the statements:
+\begin{equation}\tag{1.13}\label{eq:newton}
+(\sD x)^2-x\,\sD^2x=1+zM(\theta),\qquad \sD=\partial_\xi-i\partial_\theta ,
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Proposition 11.1}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.prop_1_2_i}, \leanname{Separatrix.Main.prop_1_2_ii}, \leanname{Separatrix.Main.prop_1_2_iii}}
+\setnodenum{1.2}
+\begin{proposition}[nondegeneracy]\label{prop:nondeg}
+\lean{Separatrix.Main.prop_1_2_i, Separatrix.Main.prop_1_2_ii, Separatrix.Main.prop_1_2_iii}\leanok
+\uses{thm:main,def:G}
+Under the assumptions of Theorem~\ref{thm:main}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The function $G_{M,p_f}$ is entire and $G_{M,p_f}(0)=4\pi\fc{p_f}{1}$. Hence, if
+$A_f\ne0$ and $\fc{p_f}{1}\ne0$, then $A_fG_{M,p_f}(\mu)\ne0$ for small $|\mu|$ and for all
+real $\mu$ outside a set without finite accumulation points.
+\item If $\mu\fc Mk\ge0$ and $\fc{p_f}{k}\ge0$ for all $k$, and $\fc{p_f}{1}>0$, then
+$G_{M,p_f}(\mu)\ge4\pi\fc{p_f}{1}$.
+\item The coefficient may vanish identically. Thus $A_f=0$ if $f$ has no harmonics depending
+only on $\alpha_1$, and $G_{M,p_f}\equiv0$ for $f=\cos\alpha_1+\cos3\alpha_2$,
+$m(\theta)=\cos4\theta$. In these cases \eqref{eq:main} gives only an upper bound. The leading
+term then has a different form, and we do not find it in this paper.
+\end{enumerate}
+\end{proposition}
+\bpinfo{2-3}{Proposition 1.2}{Theorem 1}{Definition 1.1}{Theorem 4, Corollary 9.4, Definition 1.1}{---}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.theorem_2}, including the value $T_1=0.0053202218704\ldots$ (\leanname{Separatrix.Borel.Tex_one_bounds})}
+\setnodenum{2}
+\begin{theorem}[strong term $\cos4\alpha_2$]\label{thm:example}
+\lean{Separatrix.Main.theorem_2}\leanok
+\uses{def:G}
+Let $f=\cos\alpha_1+\cos\alpha_2$ and $m(\theta)=\cos2\theta$, that is, the strong term is
+$\epsp\cos(4\alpha_2)(\cos\varphi-1)$. Then $A_f=-1$, $p_f(\theta)=\cos\theta$,
+$M(\theta)=\cos4\theta$, and for $c>c_0$, as $\eta\to0$,
+\begin{equation}\tag{1.14}\label{eq:example}
+\Delta(\eta^c,\epsp,\eta)=\frac{8|\bom_2|}{g^3}\;G(\mu)\;
+\eta^{2c-\frac12}\exp\Bigl[-\frac{\pi|\bom_2|}{2g\sqrt\eta}\Bigr]\bigl(1+o(1)\bigr)
+\end{equation}
+uniformly in $\epsp$ in any compact subset of $\RR$. Here $G=G_{\cos4\theta,\cos\theta}$ is an
+even entire function,
+\begin{equation}\tag{1.15}\label{eq:G-example}
+G(\mu)=2\pi\Bigl(1+\sum_{j\ge1}T_j\,\mu^{2j}\Bigr),\qquad T_j=\hE^{[0]}_{(2j)}(1)\ge0,\qquad
+T_1=0.0053202218704\ldots
+\end{equation}
+Consequently, $G(\mu)\ge2\pi(1+T_1\mu^2)\ge2\pi$ for all real $\mu$, and for every compact set
+$\mathcal K\subset\RR$ there is $\eta_0>0$ such that $\Delta(\eta^c,\epsp,\eta)>0$ for
+$0<\eta<\eta_0$, $\epsp\in\mathcal K$.
+\end{theorem}
+\bpinfo{2+4}{Theorem 2}{---}{Definition 1.1}{Definition 1.1, Lemma 11.9, Theorem 1}{---}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.theorem_3}; the bounds (1.17) are
+\leanname{Separatrix.Borel.theorem_3_bounds}, the second equality (1.16) is \leanname{Separatrix.Borel.GB_eq}}
+\setnodenum{3}
+\begin{theorem}[strong term $\cos2\alpha_2$]\label{thm:cos2}
+\lean{Separatrix.Main.theorem_3}\leanok
+\uses{thm:example,def:G}
+Let $f=\cos\alpha_1+\cos\alpha_2$ and let the strong term be
+$\epsp\cos(2\alpha_2)(\cos\varphi-1)$, that is, $m(\theta)=\cos\theta$ and
+$M(\theta)=\cos2\theta$. Then for $c>c_0$, as $\eta\to0$, formula~\eqref{eq:example} holds
+with the function
+\begin{equation}\tag{1.16}\label{eq:GB}
+G_B(\mu)=G_{\cos2\theta,\cos\theta}(\mu)
+=2\pi\sum_{j\ge0}\mu^j\bigl[\hE^{[0]}_{(j)}(1)+\hE^{[2]}_{(j)}(1)\bigr]
+\end{equation}
+in place of $G$, uniformly in $\epsp$ in any compact subset of $\RR$. Moreover,
+\begin{equation}\tag{1.17}\label{eq:GB-bounds}
+\begin{gathered}
+G_B(\mu)\ge2\pi\quad(\mu\ge0),\qquad
+G_B(\mu)\ge\varkappa_0\cdot2\pi\,\frac{\sinh\lambda}{\lambda}\quad(\mu<0),\\
+\lambda=\frac{|\mu|}{\sqrt8},\qquad\varkappa_0=\frac{6142921}{102400000}>0.0599 .
+\end{gathered}
+\end{equation}
+Consequently, $G_B(\mu)>0$ for all real $\mu$, and for every compact set $\mathcal K\subset\RR$
+there is $\eta_0>0$ such that $\Delta(\eta^c,\epsp,\eta)>0$ for $0<\eta<\eta_0$,
+$\epsp\in\mathcal K$.
+\end{theorem}
+\bpinfo{1-2+4}{Theorem 3}{Theorem 2}{Definition 1.1}{Definition 1.1, Theorem 4, Lemma 12.11, Proposition 12.9, Lemma 12.6, formula (12.1), Theorem 2, Theorem 1}{---}
+\begin{proof}
+\begin{sloppypar}
+The bounds (1.17) and $G_B>0$ are formalized in \texttt{Separatrix/Borel/Theorem3.lean}: for
+$\mu\ge0$ by item (3) of Theorem~4 (\texttt{Gfun\_ge}) together with the convergence of (1.16), for
+$\mu<0$ by Lemma~12.11, Proposition~12.9 and Lemma~12.6 with $m=1-\varkappa_0$. Unlike the paper,
+the convergence of the series (1.16) comes from Proposition~12.9 and the certificate
+(\texttt{GB\_summable}), not from Theorem~4, so the bounds do not depend on Theorems~1 and~4.
+\end{sloppypar}
+\end{proof}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.theorem_4}; the first Stokes constant $\chi[zB]$ is
+\leanname{Separatrix.Dynamics.chiStokes} of Definition~8.4}
+\setnodenum{4}
+\begin{theorem}[series for the response of the Stokes constant]\label{thm:series}
+\lean{Separatrix.Main.theorem_4}\leanok
+\uses{def:G}
+Let $M$ be a real even trigonometric polynomial with zero mean and period $\pi$, and let $p$ be
+a real even trigonometric polynomial containing only odd harmonics.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The functions $\hY^{[n]}_{(j)}$ and $\hE^{[n]}_{(j)}$ defined by
+\eqref{eq:Y1}--\eqref{eq:E} are analytic in the domain
+$\CC\setminus\{s\in\RR:\ |s|\ge2\}$. The series~\eqref{eq:G} converges for all $\mu\in\CC$, so
+$G_{M,p}$ is an entire function.
+\item For every $k\ge1$
+\begin{equation}\tag{1.18}\label{eq:response}
+[\mu^{k-1}]\,G_{M,p}=[t^1]\,[z^k]\,\chi\bigl[z(M+tp)\bigr],
+\end{equation}
+where $\chi[B]$ is the first Stokes constant of the inner equation with profile $B(\theta)$
+(Section~\paperq{8.2}), and $[z^k]$, $[t^1]$ denote Taylor coefficients. The function
+$z\mapsto\chi[zB]$ is entire, and $[z^k]\chi[z(M+tp)]$ is a polynomial in $t$ of degree at most
+$k$.
+\item If $\fc Mn\ge0$ for all $n$, then $\hY^{[n]}_{(j)}(s)\ge0$ and $\hE^{[n]}_{(j)}(s)\ge0$
+for $0\le s<2$. Consequently, if $\mu\fc Mn\ge0$ and $\fc pk\ge0$ for all $n$ and $k$, then all
+terms of the series~\eqref{eq:G} are nonnegative and $G_{M,p}(\mu)\ge4\pi\fc p1$.
+\end{enumerate}
+\end{theorem}
+\bpinfo{2-3}{Theorem 4}{Definition 1.1}{---}{Proposition 11.1, Lemma 9.2, Definition 1.1, Corollary 8.3, Lemma 11.9}{---}

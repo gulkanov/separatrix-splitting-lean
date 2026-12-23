@@ -1,0 +1,197 @@
+\chapter{Section 5. Invariant manifolds near the singularities of the separatrix}
+
+\setlean{\textbf{proved for the solution of (E1)}, \leanname{Separatrix.Dynamics.lemma_5_1_label_TSol}
+(existence, items 1--4) and \leanname{Separatrix.Dynamics.lemma_5_1_label_unique} (uniqueness in the tube
+$|U-u_0-t|\le d(t)/8$), with $C_\psi=6$, $C_S=46$. The tube in item~1 is $\min\{d/16,\,1/20\}$, which is stronger than
+in the paper, and $\kappa_*=\max(2\kappa_1,32C_1R_0,40C_1R_0t_*,1)$. In item~2 both singularities are at a distance
+at least $0.49\,d(t)$ (\leanname{Separatrix.Dynamics.lemma_5_1_item2_both})}
+\setnodenum{5.1}
+\begin{lemma}\label{lem:geometry}
+\lean{Separatrix.Dynamics.lemma_5_1_label_TSol, Separatrix.Dynamics.lemma_5_1_label_unique}\leanok
+\uses{fml:A,prop:E1}
+There exist constants $\kappa_*$, $h_2$, $C_1$ depending on $R_0$, $g$, $t_*$, and absolute
+constants $C_\psi$, $C_S$ such that for $\kappa\ge\kappa_*$, $h<h_2$, $|z|<R_0$,
+$\theta\in\TT_\sigma$ and $u_0\in\cU^{1/8}_\kappa$ the solution of the problem
+\begin{equation}\tag{5.2}\label{eq:label-ode}
+U'=1+E^u(U,\theta+t/h),\qquad U(0)=u_0,
+\end{equation}
+exists on $[-t_*,0]$, lies in $D^{\rm out}$ and has the following properties.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item $|U(t)-u_0-t|\le C_1|z|h\log\bigl(1+|t|/\delta(u_0)\bigr)\le\min\{d(t)/8,\ 1/10\}$.
+\item The distance from $U(t)$ to the nearer of the singularities $\pm ia$ is at least
+$0.49\,d(t)$, and to the farther one at least $\tfrac5{24}\,d(t)$.
+\item $|E^u(U(t),\theta+t/h)|\le C_1|z|h/d(t)$.
+\item If $d(t)\le1$, then $|\psi_0(U(t))|\le C_\psi/d(t)$ and
+$|\sin q^0(U(t))|+|\cos q^0(U(t))|\le C_S/d(t)^2$, and one can take $C_\psi=6$, $C_S=46$. If
+$d(t)>1$, the same estimates hold with constants depending on $t_*$.
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 5.1}{---}{formula (2.7), Proposition 3.1}{formula (5.3), Proposition 3.1, formula (5.4)}{---}
+
+\setnodenum{(5.3)}
+\begin{formula}\label{fml:pole-distances}
+A displayed formula of Section 5 outside the statements:
+\begin{equation}\tag{5.3}\label{eq:pole-distances}
+|u-ia|\ge0.49\,d(t),\qquad|u+ia|\ge\tfrac5{24}\,d(t),
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 5.1}
+
+\setnodenum{(5.4)}
+\begin{formula}\label{fml:E-bound-traj}
+A displayed formula of Section 5 outside the statements:
+\begin{equation}\tag{5.4}\label{eq:E-bound-traj}
+|E^u(u,\vartheta)|\le C_E|z|h\,\frac{|\Pi(u)|^2}{|u-ia|\,|u+ia|}
+\le\frac{24\,C_E\,C_\Pi^2}{5a}\cdot\frac{|z|h}{d(t)}=:C_1\,\frac{|z|h}{d(t)} .
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 5.1}
+
+\setlean{the right-hand side on $\mathbb C^2$, \leanname{Separatrix.Dynamics.F56}, and in the variables
+$w_\pm$, \leanname{Separatrix.Dynamics.Nconc}; equation \eqref{eq:A} gives \eqref{eq:qv} in the variables
+$w_\pm$, \leanname{Separatrix.Dynamics.hasDerivAt_wQP}; the canonical solution of
+\eqref{eq:local-operator} solves \eqref{eq:A}, \leanname{Separatrix.Dynamics.locSol_pendulum}}
+\setnodenum{(5.6)}
+\begin{formula}\label{fml:qv}
+\lean{Separatrix.Dynamics.F56, Separatrix.Dynamics.Nconc}
+A displayed formula of Section 5 outside the statements:
+\begin{equation}\tag{5.6}\label{eq:qv}
+q'=v+\varpi\sin q,\qquad v'=(1+V)\sin q-\varpi\cos q\,\bigl(v+\varpi\sin q\bigr),
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 5.2, Lemma 5.3, Lemma 6.4}
+
+\setlean{\textbf{proved without hypotheses}, items 1--3: \leanname{Separatrix.Dynamics.lemma_5_2} for every finite collection of weak
+terms, with $q_1=1/20$ and $\Gamma$ analytic in all arguments jointly; item~4:
+\leanname{Separatrix.Dynamics.lemma_5_2_item4_paper}; the last sentence: \leanname{Separatrix.Dynamics.Gam_zero_eps}}
+\setnodenum{5.2}
+\begin{lemma}\label{lem:local}
+\lean{Separatrix.Dynamics.lemma_5_2, Separatrix.Dynamics.lemma_5_2_item4_paper}\leanok
+\uses{fml:qv,prop:E1,fml:A}
+\lean{Separatrix.Dynamics.lemma_5_2_item1_canonical, Separatrix.Dynamics.lemma_5_2_item2, Separatrix.Dynamics.lemma_5_2_item2_eps, Separatrix.Dynamics.lemma_5_2_item3_Gamma, Separatrix.Dynamics.lemma_5_2_item4}
+There exist $q_1\in(0,\tfrac12]$, $e_1>0$, $h_3>0$ and $C_2$ such that for $h<h_3$,
+$|z|\le R_0$, $|\eps|\le e_1$, $\alpha\in\TT^2_\sigma$ and complex $q_*$ with $|q_*|\le q_1$ the
+following holds.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item Let $w_\pm=(q\pm v)/2$, $\mathbf w=(w_+,w_-)$ and
+$\|\mathbf w\|_*=\sup_{t\le0}e^{-t/2}\bigl(|w_+(t)|+|w_-(t)|\bigr)$. System~\eqref{eq:qv} has a
+unique solution on $(-\infty,0]$ with $q(0)=q_*$ and $\|\mathbf w\|_*\le2q_1$. For this solution
+$\|\mathbf w\|_*\le\tfrac32|q_*|$ and, consequently, $|q(t)|+|v(t)|\le3|q_*|e^{t/2}$.
+\item The function $\Gamma(q_*,\alpha;z,\eps):=v(0)$ is analytic in all arguments, and
+$|\Gamma(q_*,\alpha;z,\eps)-\Gamma(q_*,\alpha;z,0)|\le C_2\,|\eps|\,|q_*|$.
+\item \textup{(Backward invariance.)} If $|q_*|\le q_1/2$, then
+$v(t)=\Gamma\bigl(q(t),\alpha+\omega t;z,\eps\bigr)$ for all $t\le0$.
+\item \textup{(Agreement with the graph from (E1).)} There exists $\varrho_1'\ge\varrho_1$,
+depending only on $q_1$ and $\varrho_1$, such that for $\eps=0$, $\Re u\le-\varrho_1'$,
+$\theta\in\TT_\sigma$ and $h<h_3':=\min\{h_3,\,h_1,\,1/(10C_ER_0)\}$ one has $|q^0(u)|\le q_1/4$ and
+\begin{equation}\tag{5.7}\label{eq:coincidence}
+\psi_0(u)\bigl(1+E^u(u,\theta)\bigr)=\Gamma\bigl(q^0(u),\theta;z,0\bigr)+hz\,P_M(\theta)\sin q^0(u).
+\end{equation}
+\end{enumerate}
+Here $\eps$ denotes the collection of weak amplitudes $(\eps_i)$. For $\eps=0$ the function
+$\Gamma$ depends, of the angles, only on $\theta$.
+\end{lemma}
+\bpinfo{4}{Lemma 5.2}{formula (5.6), Proposition 3.1}{formula (2.7)}{formula (5.6), formula (5.8), Proposition 3.1, formula (2.7), formula (3.5)}{---}
+
+\setnodenum{(5.8)}
+\begin{formula}\label{fml:local-operator}
+A displayed formula of Section 5 outside the statements:
+\begin{equation}\tag{5.8}\label{eq:local-operator}
+\tilde w_-(t)=\int_{-\infty}^te^{-(t-s)}N_-(s)\,ds,\qquad
+\tilde w_+(t)=e^t\bigl(q_*-\tilde w_-(0)\bigr)-\int_t^0e^{t-s}N_+(s)\,ds,
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 5.2}
+
+\setlean{the reversibility of equation \eqref{eq:A} (the map $q(t)\mapsto2\pi-q(-t)$ takes solutions with
+the phases $\alpha$ to solutions with the phases $-\alpha$ for even $K$),
+\leanname{Separatrix.Dynamics.reversibility_A}, \leanname{Separatrix.Dynamics.reversibility_phases};
+$q^0(-u)=2\pi-q^0(u)$ in the strip $|\Im u|<\pi/2$, \leanname{Separatrix.Dynamics.q0C_neg}; the second
+identity from the first one, \leanname{Separatrix.Dynamics.E_reversibility}. The first identity is a
+definition}
+\setnodenum{(5.10)}
+\begin{formula}\label{fml:reversibility}
+\lean{Separatrix.Dynamics.reversibility_A, Separatrix.Dynamics.q0C_neg, Separatrix.Dynamics.E_reversibility}
+A displayed formula of Section 5 outside the statements:
+\begin{equation}\tag{5.10}\label{eq:reversibility}
+p^s(u,\alpha)=p^u(-u,-\alpha),\qquad E^s(u,\alpha)=E^u(-u,-\alpha).
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 6.1, Lemma 7.3, Lemma 10.1}
+
+\setlean{the condition $\vartheta(18C_S+7C_S^2)\le1$ is a hypothesis of
+\leanname{Separatrix.Dynamics.coeff_near} and of \leanname{Separatrix.Dynamics.lemma_5_3_item1}}
+\setnodenum{(5.12)}
+\begin{formula}\label{fml:kappa-cond}
+A displayed formula of Section 5 outside the statements:
+\begin{equation}\tag{5.12}\label{eq:kappa-cond}
+\vartheta\,\bigl(2C_S+16C_S+7C_S^2\bigr)\le1 .
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 5.3}
+
+\setlean{the starting point $q(-t_*)=q_B(-t_*)$, $v(-t_*)=v_1$ of
+\leanname{Separatrix.Dynamics.perturbed_exists}, with any $v_1$; the value
+$v_1=\Gamma(q_B(-t_*),\alpha-\omega t_*)$ is not substituted}
+\setnodenum{(5.14)}
+\begin{formula}\label{fml:perturbed-initial}
+A displayed formula of Section 5 outside the statements:
+\begin{equation}\tag{5.14}\label{eq:perturbed-initial}
+q(-t_*)=q_B(-t_*),\qquad v(-t_*)=\Gamma\bigl(q_B(-t_*),\alpha-\omega t_*;z,\eps\bigr).
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 5.3}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.lemma_5_3_item1_paper} (item 1, $\Lambda=93$),
+\leanname{Separatrix.Dynamics.lemma_5_3_item2}, \leanname{Separatrix.Dynamics.lemma_5_3_item3}, with $\sigma=1$. The
+function $p^u$ is defined through the solution of the Hamilton--Jacobi equation (6.4)
+(\leanname{Separatrix.Dynamics.pU}). It is proved that $(q^0(u),p^u)$ is the endpoint of a perturbed solution, that $p^u$ is
+analytic in all arguments, and that every perturbed solution with $|\eps|\le c_3\delta(u_0)^2$ ending over
+$q^0(u)$ has the momentum $p^u$ (\leanname{Separatrix.Dynamics.lemma_5_3_unique}). This contains the ranges of
+the three items, so $p^u$ is the function of the paper. The stable graph:
+\leanname{Separatrix.Dynamics.lemma_5_3_stable}}
+\setnodenum{5.3}
+\begin{lemma}\label{lem:continuation}
+\lean{Separatrix.Dynamics.lemma_5_3_item1_paper, Separatrix.Dynamics.lemma_5_3_item2, Separatrix.Dynamics.lemma_5_3_item3, Separatrix.Dynamics.lemma_5_3_unique}\leanok
+\uses{fml:A,fml:qv,prop:E1}
+\lean{Separatrix.Dynamics.lemma_5_3_item1, Separatrix.Dynamics.perturbed_exists, Separatrix.Dynamics.lemma_5_3_item2_local, Separatrix.Dynamics.solution56_holomorphic}
+There exist constants $C_3,C_4,c_3>0$ and $h_4>0$ depending on $R_0$, $M$, $f_i$, $t_*$, $\kappa$
+such that for $h<h_4$ the following holds.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item If $u_0\in\cU^{1/8}_\kappa$ and $|\eps|\le c_3\,\delta(u_0)^{\Lambda}$, then for
+$t\in[-t_*,0]$
+\begin{equation}\tag{5.15}\label{eq:deviation}
+|q(t)-q_B(t)|\le C_3\,|\eps|\,\delta(u_0)^{-\Lambda},\qquad
+|v(t)-v_B(t)|\le\frac{C_3\,|\eps|\,\delta(u_0)^{-\Lambda}}{d(t)} .
+\end{equation}
+\item If $|\eps|\le c_3(\kappa h)^{\Lambda+2}$, then on $\cU^{1/32}_{4\kappa}\times\TT^2_\sigma$
+there is defined a function $p^u(u,\alpha;z,\eps)$, analytic in all arguments, such that the point
+$\bigl(q^0(u),p^u(u,\alpha)\bigr)$ is the endpoint (at $t=0$) of one of the perturbed solutions
+constructed above with phases $\alpha$, and
+\begin{equation}\tag{5.16}\label{eq:pu-bound}
+|p^u(u,\alpha;z,\eps)-p^u_B(u,\theta;z)|\le C_4\,|\eps|\,\delta(u)^{-\Lambda-2},\qquad
+p^u_B=\psi_0\,(1+E^u).
+\end{equation}
+\item For real labels and labels close to them there is no loss. Namely, there exists $e_2>0$
+independent of $h$ such that for $|u|\le a/64$ and $|\eps|\le e_2$ the function $p^u$ is defined and
+analytic, and $|p^u-p^u_B|\le C_4\,|\eps|$.
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 5.3}{---}{formula (2.7), formula (5.6), Proposition 3.1}{formula (5.6), Lemma 5.1, formula (5.17), formula (5.12), formula (5.14), Lemma 5.2}{---}
+
+\setlean{for $|\delta q|\le\tfrac12$ instead of $|\delta q|\le1$ (the addition formulas of the proof with
+the constants $2$, $3$, $7$), \leanname{Separatrix.Dynamics.delta_system_bounds},
+\leanname{Separatrix.Dynamics.addition_bounds}}
+\setnodenum{(5.17)}
+\begin{formula}\label{fml:delta-system}
+\lean{Separatrix.Dynamics.delta_system_bounds}
+A displayed formula of Section 5 outside the statements:
+\begin{equation}\tag{5.17}\label{eq:delta-system}
+\begin{aligned}
+|\delta q'|&\le|\delta v|+2\varpi_0S_B|\delta q|,\\
+|\delta v'|&\le2S_B|\delta q|+3C_V|\eps|\,S_B
++\varpi_0\bigl(3S_B|\delta v|+2S_B|v_B|\,|\delta q|\bigr)+7\varpi_0^2S_B^2|\delta q| .
+\end{aligned}
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 5.3}

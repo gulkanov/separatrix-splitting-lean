@@ -1,0 +1,121 @@
+\chapter{Section 7. Straightening and exponentially small estimates}
+
+\setlean{proved for functions given by their Fourier coefficients $f_k(y)$ with finite norm (7.1)
+(\leanname{Separatrix.Dynamics.normR}, \leanname{Separatrix.Dynamics.normRj}): item (i) is
+\leanname{Separatrix.Dynamics.lemma_7_1_i}, item (ii) is \leanname{Separatrix.Dynamics.lemma_7_1_ii}
+($j\le2$); for one mode: \leanname{Separatrix.Dynamics.norm_gMode_le},
+\leanname{Separatrix.Dynamics.norm_dU_gMode_le}, \leanname{Separatrix.Dynamics.lemma_7_1_ii_mode}. The
+properties listed after (7.1): \leanname{Separatrix.Dynamics.lemma_7_1_prod},
+\leanname{Separatrix.Dynamics.prod_weighted} and \leanname{Separatrix.Dynamics.normRj_le_weighted}
+(one angle), \leanname{Separatrix.Dynamics.norm_evalF_le}, \leanname{Separatrix.Dynamics.norm_fcoeff2_le},
+\leanname{Separatrix.Dynamics.normR_le_cConst}. Outside the segment the product is taken at the nearest
+end of the segment}
+\setnodenum{7.1}
+\begin{lemma}[estimates of the operator $\cG$]\label{lem:G-bounds}
+\lean{Separatrix.Dynamics.lemma_7_1_i, Separatrix.Dynamics.lemma_7_1_ii}\leanok
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\|\cG f\|_\rho\le2y_*\|f\|_\rho$ and $\|\partial_u\cG f\|_\rho\le2\|f\|_\rho$.
+\item Let the functions depend only on one angle $\theta$ (then $\lambda_k=k/h$, $k\in\ZZ$), and
+let $\kappa_0\ge2$. Then for $j=1,2$
+\[
+\|\cG f-(\cG f)_0\|_{\rho,j}\le9h\,\|f\|_{\rho,j},\qquad
+\|\partial_u\cG f\|_{\rho,j}\le10\,\|f\|_{\rho,j}.
+\]
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 7.1}{---}{---}{---}{---}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.lemma_7_2} with the constants of the paper; the
+conclusions of items 1--5 are the fields of the structure \leanname{Separatrix.Dynamics.Straightening}. In item~4 the
+bound is $18A_Eh/\delta(y)+4ah$ (in the maximum norm)}
+\setnodenum{7.2}
+\begin{lemma}[straightening]\label{lem:straightening}
+\lean{Separatrix.Dynamics.lemma_7_2, Separatrix.Dynamics.Straightening}\leanok
+Let $E=E_B(y,\theta)+E_1(y,\alpha)$, where
+\begin{equation}\tag{7.3}\label{eq:straightening-hyp}
+\|E_B\|_{\rho,1}\le A_E,\qquad|\langle E_B\rangle_\theta(y)|\le A_0\Bigl(\frac h{\delta(y)}\Bigr)^{2},
+\qquad\|E_1\|_\rho\le\epsilon_E\le h^2 .
+\end{equation}
+Fix $\varsigma\in(0,\rho/4)$ and set $\rho_1=\rho-\varsigma$, $\rho_2=\rho-3\varsigma$. Let
+\[
+\kappa_0\ge\kappa_0^*:=\max\{2,\ 40A_E,\ 576A_E/\varsigma\},\qquad
+h<h_5:=\min\{\tfrac14,\ \varsigma/(128a),\ \nu_0^{-1/2}\}
+\]
+(the last condition gives $|\nu|\le\nu_0h\le1/h$, that is, $|\omega|\le2/h$). Then the following
+holds.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item There exist a function $W(y,\alpha)$ of class $C^1$ in $y$ and analytic in
+$\alpha\in\TT^2_\rho$, and $H=\partial_uW$, such that
+\begin{equation}\tag{7.4}\label{eq:straightening-eq}
+(1+E)(1+H)+\omega\cdot\partial_\alpha W=1 .
+\end{equation}
+\item $H=H_B+H_1$, where $H_B$ depends only on $(y,\theta)$, $\|H_B\|_{\rho,1}\le20A_E$ and
+$\|H_1\|_\rho\le4\epsilon_E$.
+\item Let $W_0(y)$ be the zero mode of the function $W(y,\cdot)$. Then $W_0(0)=0$ and
+\begin{equation}\tag{7.5}\label{eq:m-bound}
+\begin{gathered}
+|W_0(y)|\le A_W\frac{h^2}{\delta(y)}+4a\,\epsilon_E,\qquad
+|W(y,\alpha)-W_0(y)|\le18A_E\frac{h^2}{\delta(y)}+4a\,\epsilon_E,\\
+A_W=A_0+20A_E^2 .
+\end{gathered}
+\end{equation}
+\item For every $y$ the map
+\begin{equation}\tag{7.6}\label{eq:b-map}
+\mathfrak b_y:\ \alpha\mapsto\beta=\alpha-\omega\,(W-W_0)(y,\alpha)
+\end{equation}
+is injective on $\TT^2_{\rho_1}$, its image contains $\TT^2_{\rho_2}$, the inverse map
+$\mathfrak a_y$ is analytic in $\beta$ and of class $C^1$ in $y$, and
+$|\mathfrak b_y(\alpha)-\alpha|\le36A_Eh/\delta(y)+8ah$.
+\item Let a function $\cD(y,\alpha)$ be of class $C^1$ in $y$, analytic in $\alpha\in\TT^2_\rho$,
+and satisfy
+\[
+(1+E)\,\partial_u\cD+\omega\cdot\partial_\alpha\cD=S .
+\]
+Then the Fourier coefficients of the function $X(y,\beta)=\cD(y,\mathfrak a_y(\beta))$,
+$\beta\in\TT^2_{\rho_2}$, satisfy the equation
+\begin{equation}\tag{7.7}\label{eq:Xk-ode}
+X_k'=\lambda_k\bigl(1-iW_0'(y)\bigr)X_k+i\tilde S_k,\qquad
+\tilde S(y,\beta)=\frac S{1+E}\bigl(y,\mathfrak a_y(\beta)\bigr),
+\end{equation}
+and, consequently,
+\begin{equation}\tag{7.8}\label{eq:Xk-transport}
+X_k(0)=X_k(y)\,e^{-\lambda_k(y-iW_0(y))}-i\int_0^ye^{-\lambda_k(v-iW_0(v))}\tilde S_k(v)\,dv .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 7.2}{---}{---}{Lemma 7.1}{---}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.lemma_7_3}, for $|\eps|\le h^3$ instead of $|\eps|\le h^P$,
+$P=98$, and with $\rho=1$, $\varsigma=1/8$, $\rho_2=5/8$; the bound of $F$ for $|\eps|\le h^{98}$:
+\leanname{Separatrix.Main.lemma_7_3_paper}}
+\setnodenum{7.3}
+\begin{lemma}\label{lem:polydisc}
+\lean{Separatrix.Dynamics.lemma_7_3, Separatrix.Main.lemma_7_3_paper}\leanok
+\uses{lem:genfun,lem:straightening,fml:A,fml:reversibility}
+Let $\kappa$ be large enough, $h<h_6$, $|z|\le R_0$ and $|\eps|\le h^{P}$. Then the function $E$
+from~\eqref{eq:transport} on the segment $u=iy$, $|y|\le y_*$, satisfies the assumptions of
+Lemma~\ref{lem:straightening} with
+\[
+E_B=\tfrac12\bigl(E^u_B+E^s_B\bigr),\qquad A_E=c(\sigma/2)\,C_1R_0,\qquad A_0=\tfrac12(C_1R_0)^2,
+\]
+and the following holds.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item For the function $X(y,\beta)=\cD(y,\mathfrak a_y(\beta))$ and all $k\in\ZZ^2$
+\begin{equation}\tag{7.11}\label{eq:Xk-bound}
+|X_k(0)|\le\frac{C_6}h\,e^{-\rho_2|k|}\exp\bigl[-|\lambda_k|\,\bigl(a-(\kappa_0+1)h\bigr)\bigr].
+\end{equation}
+\item $F=\bigl(\det\partial_\alpha\mathfrak b_0(0)\bigr)^2\,\det\partial_\beta^2X(0,\beta_0)$,
+where $\beta_0=\mathfrak b_0(0)$. Moreover, $\partial_\alpha\mathfrak b_0=\mathrm{Id}+O(h)$ and
+$|\Im\beta_0|\le Ch$.
+\item If $K(x,\theta+2\pi/N)\equiv K(x,\theta)$ for some integer $N\ge1$, then
+\begin{equation}\tag{7.12}\label{eq:F-bound}
+\begin{gathered}
+|\partial_{\beta_1}\partial_{\beta_2}X(0,\beta_0)|+|\partial_{\beta_2}^2X(0,\beta_0)|
+\le\frac{C_6}h\,e^{-Na/h},\qquad
+|\partial_{\beta_1}^2X(0,\beta_0)|\le\frac{C_6}h,\\
+|F|\le\frac{C_6}{h^{2}}\,e^{-Na/h}.
+\end{gathered}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 7.3}{Lemma 6.1, Lemma 7.2}{formula (2.7), formula (5.10)}{Lemma 7.2, Lemma 5.1, formula (5.10), formula (3.5), Lemma 5.3, Lemma 6.1}{---}

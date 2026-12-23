@@ -1,0 +1,28 @@
+\newcommand{\lean}[1]{}
+\newcommand{\leanok}{}
+\newcommand{\mathlibok}{}
+\newcommand{\notready}{}
+\newcommand{\uses}[1]{}
+\newcommand{\proves}[1]{}
+\newcommand{\discussion}[1]{}
+
+\newcommand{\bpLean}{}
+\newcommand{\setlean}[1]{\gdef\bpLean{#1}}
+\newcommand{\leanname}[1]{\texttt{\detokenize{#1}}}
+
+\newcommand{\bpinfo}[6]{%
+  \par\nopagebreak\vspace{-0.3\baselineskip}%
+  \noindent{\footnotesize\sffamily\color{black!70}%
+  \begin{tabular}{@{}p{0.97\linewidth}@{}}
+  \textbf{#2}\quad Lean: \bpLean\\
+  Statement uses: #3\\
+  Context (running text before it): #4\\
+  Proof uses: #5\ifx\relax#6\relax\else; sections: #6\fi
+  \end{tabular}}\par\medskip\gdef\bpLean{}}
+\newcommand{\fmlinfo}[2]{%
+  \par\nopagebreak\vspace{-0.3\baselineskip}%
+  \noindent{\footnotesize\sffamily\color{black!70}%
+  \begin{tabular}{@{}p{0.97\linewidth}@{}}
+  Used by: #2\\
+  Lean: \bpLean
+  \end{tabular}}\par\medskip\gdef\bpLean{}}

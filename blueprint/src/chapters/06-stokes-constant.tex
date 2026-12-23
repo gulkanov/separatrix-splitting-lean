@@ -1,0 +1,152 @@
+\chapter{Section 8. The periodic problem and the Stokes constant}
+
+\setlean{proved for the solution of (E1): with $T^s(u,\theta)=-T^u(-u,-\theta)$ and
+$\cD=T^u-T^s$, at every point with $u,-u\in D^{\rm loc}\cup D^{\rm out}$ and $\theta\in\TT_\sigma$,
+\leanname{Separatrix.Dynamics.formula_8_2_TSol}}
+\setnodenum{(8.2)}
+\begin{formula}\label{fml:transport-per}
+\lean{Separatrix.Dynamics.formula_8_2_TSol}
+A displayed formula of Section 8 outside the statements:
+\begin{equation}\tag{8.2}\label{eq:transport-per}
+\Bigl[(1+E)\,\partial_u+\frac1h\,\partial_\theta\Bigr]\cD=0,\qquad E=\tfrac12\bigl(E^u+E^s\bigr),
+\qquad\partial_u\cD=\psi_0^2\,\bigl(E^u-E^s\bigr).
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 8.1}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.lemma_8_1}, all five items for the same objects of
+Lemma~7.2}
+\setnodenum{8.1}
+\begin{lemma}\label{lem:difference}
+\lean{Separatrix.Dynamics.lemma_8_1}\leanok
+\uses{fml:HJ,prop:E1}
+Let $\kappa_0\ge\kappa_0^*$ and, in addition, $2A_W/\kappa_0\le\rho_2/4$. There exist $C_7$ and
+$h_7>0$ such that for $h<h_7$ and $|z|<R_0$ the following holds.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item $\partial_u\cD(iy,\theta)=\bigl(1+H(y,\theta)\bigr)\,\Xi\bigl(y,\mathfrak b_y(\theta)\bigr)$.
+\item $\Xi_k(y)=\Xi_k(0)\exp\bigl[\tfrac kh\,\bigl(y-iW_0(y)\bigr)\bigr]$.
+\item $|\Xi_k(y)|\le C_7\,h^{-2}\,e^{-3\rho_2|k|/4}
+\exp\bigl[-\tfrac{|k|}h\,\bigl(y_*-y\operatorname{sgn}k\bigr)\bigr]$.
+\item If $g$ has period $2\pi/N$, then $\Xi_k=0$ for $k$ not divisible by $N$, and for
+$\theta\in\TT_{\rho_2/2}$
+\begin{equation}\tag{8.4}\label{eq:EuEs}
+|E^u-E^s|(iy,\theta)\le C_7\,\frac{\delta(y)^2}{h^{2}}\,e^{N(\kappa_0+1)}\,e^{-N\delta(y)/h}.
+\end{equation}
+\item $\partial_u\cD(-u,-\theta)=-\partial_u\cD(u,\theta)$ and
+$\partial_\theta^2\cD(0,0)=-h\,\bigl(1+E(0,0)\bigr)\,\partial_\theta\partial_u\cD(0,0)$.
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 8.1}{---}{formula (3.5), Proposition 3.1}{Lemma 7.2, Lemma 5.1, formula (8.2)}{---}
+
+\setlean{given (E2), the limit exists, \leanname{Separatrix.Dynamics.exists_J_limit}, for the solution of (E1);
+the function $\cJ$ is \leanname{Separatrix.Dynamics.Jlim}. The limit near $-ia$ is obtained by applying (E2) to
+the conjugate solution, \leanname{Separatrix.Dynamics.e1Sol_conjT}. The second equality is
+\leanname{Separatrix.Dynamics.formula_8_6}; it uses the symmetry (8.5), \leanname{Separatrix.Dynamics.Eu_TSol_conj},
+which follows from the uniqueness of $E^u$, \leanname{Separatrix.Dynamics.Eu_unique}}
+\setnodenum{(8.6)}
+\begin{formula}\label{fml:J-def}
+\lean{Separatrix.Dynamics.formula_8_6, Separatrix.Dynamics.exists_J_limit, Separatrix.Dynamics.Jlim}
+A displayed formula of Section 8 outside the statements:
+\begin{equation}\tag{8.6}\label{eq:J-def}
+\cJ(x,\theta;z)=\lim_{h\to0}h^2\,\partial_u\cD\bigl(i(a-xh),\theta;z\bigr)
+=\Phi_0^u(-ix,\theta;z)-\overline{\Phi_0^u(-ix,-\bar\theta;\bar z)}
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Proposition 11.1, Lemma 11.2, Lemma 11.3, Lemma 11.4}
+
+\setlean{the definitions \leanname{Separatrix.Dynamics.Xh} (for a given change of the angle of Lemma 7.2) and
+\leanname{Separatrix.Dynamics.Uh}}
+\setnodenum{(8.7)}
+\begin{formula}\label{fml:Xh-Uh}
+\lean{Separatrix.Dynamics.Xh, Separatrix.Dynamics.Uh}
+A displayed formula of Section 8 outside the statements:
+\begin{equation}\tag{8.7}\label{eq:Xh-Uh}
+\mathcal X_h(z)=i\,h^2e^{a/h}\,\Xi_1(0;z,h),\qquad
+U_h(zg)=-\frac{\partial_\theta^2\cD(0,0)}{2L_h}.
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 9.2}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.lemma_8_2}. The threshold for $x$ in item~1 is a constant
+$\kappa_6$, which may be larger than the $\kappa_0+2$ of the paper}
+\setnodenum{8.2}
+\begin{lemma}\label{lem:stokes}
+\lean{Separatrix.Main.lemma_8_2}\leanok
+\uses{prop:E2}
+There exist $C_8$ and a threshold for $h$ such that the following holds.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item $\bigl|h^2\,\partial_u\cD\bigl(i(a-xh),\theta\bigr)\bigr|\le C_8\,e^{-x}$ for
+$\kappa_0+2\le x\le a/h$ and $\theta\in\TT_{\rho_2/4}$, uniformly in $h$ and $|z|<R_0$.
+Consequently, $|\cJ(x,\theta;z)|\le C_8\,e^{-x}$, and the function $\cJ$ is analytic in
+$(\theta,z)$.
+\item The limit
+\begin{equation}\tag{8.8}\label{eq:chi-def}
+\chi[zg]=\lim_{x\to+\infty}i\,e^{x}\,\fc{\cJ}{1}(x;z)
+\end{equation}
+exists, where $\fc{\cJ}{1}$ is the first Fourier coefficient in $\theta$. The function
+$z\mapsto\chi[zg]$ is analytic for $|z|<R_0$, and $\chi[0]=0$.
+\item The function $\mathcal X_h$ is analytic in $z$, $|\mathcal X_h(z)|\le C_8$, and
+$\mathcal X_h(z)\to\chi[zg]$ as $h\to0$ locally uniformly in the disc $|z|<R_0$.
+\item $|U_h(zg)-\mathcal X_h(z)|\le C_8\,h$. In particular, $U_h(zg)\to\chi[zg]$ locally
+uniformly, and all Taylor coefficients of the function $U_h(zg)$ in $z$ at zero converge to the
+Taylor coefficients of the function $\chi[zg]$.
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 8.2}{---}{Proposition 3.2}{Lemma 8.1, Lemma 7.2, formula (8.9), formula (8.10)}{---}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.cor_8_3}}
+\setnodenum{8.3}
+\begin{corollary}\label{cor:chi-entire}
+\lean{Separatrix.Main.cor_8_3}\leanok
+\uses{prop:E2}
+The function $z\mapsto\chi[zg]$ is entire.
+\end{corollary}
+\bpinfo{4}{Corollary 8.3}{---}{Proposition 3.2}{Lemma 8.2}{---}
+\begin{proof}
+No proof environment in the paper; see the text around Corollary 8.3.
+\end{proof}
+
+\setlean{\leanname{Separatrix.Dynamics.chiStokes}; the limit (8.8) exists for every $z$,
+\leanname{Separatrix.Main.def_8_4}, and it is the same for every family of solutions with the properties of (E1),
+\leanname{Separatrix.Main.def_8_4_any}}
+\setnodenum{8.4}
+\begin{definition}\label{def:stokes}
+\lean{Separatrix.Dynamics.chiStokes, Separatrix.Main.def_8_4, Separatrix.Main.def_8_4_any}\leanok
+\uses{lem:stokes,prop:E2}
+The function $\chi[zg]$ defined by~\eqref{eq:chi-def} is called the \emph{first Stokes constant}
+of the inner equation with profile $zg$.
+\end{definition}
+\bpinfo{4}{Definition 8.4}{Lemma 8.2}{Proposition 3.2}{---}{---}
+
+\setlean{from Lemma~8.1(2) with $k=1$ at $y=a-xh$, \leanname{Separatrix.Dynamics.lemma_8_2_eq_8_9}}
+\setnodenum{(8.9)}
+\begin{formula}\label{fml:Xi1-transport}
+\lean{Separatrix.Dynamics.lemma_8_2_eq_8_9}
+A displayed formula of Section 8 outside the statements:
+\begin{equation}\tag{8.9}\label{eq:Xi1-transport}
+h^2\,\Xi_1(y)=-i\,\mathcal X_h\,e^{-x}\,e^{-iW_0(y)/h},\qquad\frac{|W_0(y)|}h\le\frac{A_W}x .
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 8.2}
+
+\setlean{\leanname{Separatrix.Dynamics.Xh_via_D}, by comparing $\Xi(y,\cdot)$ and $\partial_u\cD(iy,\cdot)$ on the real
+circle, \leanname{Separatrix.Dynamics.norm_fcoeff_XiD_sub_le}, without a deformation of the contour; for the
+solution of (E1), \leanname{Separatrix.Dynamics.lemma_8_2_core_TSol}}
+\setnodenum{(8.10)}
+\begin{formula}\label{fml:Xh-via-D}
+\lean{Separatrix.Dynamics.Xh_via_D}
+A displayed formula of Section 8 outside the statements:
+\begin{equation}\tag{8.10}\label{eq:Xh-via-D}
+\mathcal X_h(z)=i\,e^{x}\,\bigl(h^2\,\partial_u\cD(i(a-xh),\cdot\,;z)\bigr)^{[1]}+O(1/x)
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 8.2}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.prop_8_6}}
+\setnodenum{8.6}
+\begin{proposition}[normalization]\label{prop:normalization}
+\lean{Separatrix.Main.prop_8_6}\leanok
+\uses{prop:E2}
+$[z^1]\,\chi[zg]=4\pi\,\fc g1$.
+\end{proposition}
+\bpinfo{4}{Proposition 8.6}{---}{Proposition 3.2}{Lemma 6.4, Lemma 6.1, Lemma 8.2}{---}

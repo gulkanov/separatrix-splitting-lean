@@ -1,0 +1,93 @@
+\chapter{Appendix A. Statements (E1), (E2) and the proof of (E1)}
+
+\setlean{equation \leanname{Separatrix.Dynamics.BfgsInnerEq}; what the paper derives from the results
+of \cite{BFGS12} in Sections A.1--A.4 is in \texttt{PaperAppendixBFGS.lean}: the hypotheses HP1--HP5 hold for the
+pendulum (\leanname{Separatrix.Dynamics.bfgs_HP1_HP4}, \leanname{Separatrix.Dynamics.bfgs_HP2},
+\leanname{Separatrix.Dynamics.bfgs_HP3}, \leanname{Separatrix.Dynamics.bfgs_HP5}), (E1) and (E2) follow from the quoted theorems
+(\leanname{Separatrix.Dynamics.E1_of_BFGS}, \leanname{Separatrix.Dynamics.E2_of_BFGS}). The theorems on
+the outer region quoted in Section A.3 are proved for the pendulum
+(\leanname{Separatrix.Dynamics.bfgsOuterStatement_holds}), Theorems 4.12(1) and 4.16 on the inner
+equation are hypotheses there. The proofs of (E1) and (E2) in this project do not use any of this}
+\setnodenum{(A.7)}
+\begin{formula}\label{fml:bfgs-inner}
+A displayed formula of Section A outside the statements:
+\begin{equation}\label{eq:bfgs-inner}
+\partial_\theta\psi_0+\frac12\,\zeta^2(\partial_\zeta\psi_0)^2-\frac{1+zg(\theta)}{2\zeta^2}=0 .
+\end{equation}
+\end{formula}
+\fmlinfo{-}{}
+
+\setlean{equation \leanname{Separatrix.Dynamics.BfgsInnerEq11}, equivalent to (A.7):
+\leanname{Separatrix.Dynamics.bfgsInnerEq_iff_A11}}
+\setnodenum{(A.11)}
+\begin{formula}\label{fml:bms-inner}
+A displayed formula of Section A outside the statements:
+\begin{equation}\label{eq:bms-inner}
+(\partial_\theta+\partial_\zeta)\psi=\tfrac18\,\zeta^2(\partial_\zeta\psi)^2-\frac{2zg(\theta)}{\zeta^2},
+\end{equation}
+\end{formula}
+\fmlinfo{-}{}
+
+\setlean{proved for $\varrho_1<\varrho_2$, with $d_0=1$, $d_k=(1\mp i)/\sqrt2$:
+\leanname{Separatrix.Dynamics.lemma_A_2} (for every direction $d$ with $|\Im d|\le\Re d$,
+\leanname{Separatrix.Dynamics.ray_mem_D}); also $|e^{-ikd_kt/h}|=e^{-|k|t/(\sqrt2h)}$ for $k\ne0$,
+\leanname{Separatrix.Dynamics.norm_exp_ray}}
+\setnodenum{A.2}
+\begin{lemma}\label{lem:A-rays}
+\uses{fml:HJ}
+\lean{Separatrix.Dynamics.lemma_A_2}\leanok
+If $u\in D$, then $\gamma_k(u)\subset D$ for every $k$.
+\end{lemma}
+\bpinfo{5}{Lemma A.2}{---}{formula (3.5)}{---}{---}
+
+\setlean{proved for the weight $m=|\psi_0|^2(1+|\tanh u|)$ with $0<\varrho_1<\varrho_2$, $\kappa\ge1$, $h>0$
+and $C_1$ depending only on $\varrho_1$, $\varrho_2$, \leanname{Separatrix.Dynamics.lemma_A_3_weight}.
+It is obtained from an abstract form in which (m1), (m2) are hypotheses, with
+$C_1=(M_1/\mu_1)(10+2\sqrt2\,C_2)$, $C_2=27(4\sqrt2)^3$, \leanname{Separatrix.Dynamics.lemma_A_3},
+and from (m1), (m2) for this weight, \leanname{Separatrix.Dynamics.weight_m1_m2} (near $\pm ia$ for
+$|w|\le1/2$, on the rest of $D^{\rm out}$ by compactness, for $\Re u\le-\varrho_1$ with $\mu_1\le4$);
+(m3), first part, $r(u)\ge\kappa h/\sqrt2$ on $D^{\rm out}$, \leanname{Separatrix.Dynamics.norm_sub_pole_ge}.
+Along the ray the distance to the pole it moves away from does not decrease (sharper than
+$|s+ia|\ge\min\{|u+ia|,\varrho_1\}$)}
+\setnodenum{A.3}
+\begin{lemma}\label{lem:A-weight}
+\lean{Separatrix.Dynamics.lemma_A_3_weight, Separatrix.Dynamics.lemma_A_3, Separatrix.Dynamics.weight_m1_m2}\leanok
+\uses{fml:HJ}
+For $u\in D$, $k\ne0$ and $t\ge0$ we have $m(u-d_kt)\le C_1m(u)\,e^{t/(2\sqrt2h)}$.
+\end{lemma}
+\bpinfo{5}{Lemma A.3}{---}{formula (3.5)}{---}{---}
+
+\setlean{proved, \leanname{Separatrix.Dynamics.lemma_A_4_paper}, for the space $X$ and the norm (A.12)
+(\leanname{Separatrix.Dynamics.InX}, \leanname{Separatrix.Dynamics.normX}) and the operators (A.14)
+(\leanname{Separatrix.Dynamics.GX}, \leanname{Separatrix.Dynamics.BX})}
+\setnodenum{A.4}
+\begin{lemma}\label{lem:A-G}
+\lean{Separatrix.Dynamics.lemma_A_4_paper}\leanok
+\uses{fml:HJ}
+Let $f\in X$.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item For $k\ne0$ we have $|G[f]_k(u)|\le C_P\,(h/|k|)\,m(u)\sup_D|f_k/m|$, where
+$C_P=2\sqrt2C_1$. Hence $\|h^{-1}\partial_\theta G[f]\|\le C_P\|f\|$ and
+$\|B[f]\|\le(1+C_P)\|f\|$.
+\item The coefficients $G[f]_k$ are analytic on $D$, $LG[f]=f$, and therefore
+$\partial_uG[f]=B[f]$.
+\item If also $\partial_uf\in X$, then $\partial_uG[f]=G[\partial_uf]$.
+\end{enumerate}
+\end{lemma}
+\bpinfo{5}{Lemma A.4}{---}{formula (3.5)}{Lemma A.3, Lemma A.2}{---}
+
+\setlean{proved, \leanname{Separatrix.Dynamics.lemma_A_5_paper}, with the $\kappa_0=8\beta C_PR\|g\|_*$ of
+the paper. The solution is the limit of the iterations from $w=0$, whose convergence is proved with majorants.
+That $X$ is complete is \leanname{Separatrix.Dynamics.X_complete}}
+\setnodenum{A.5}
+\begin{lemma}\label{lem:A-fixed}
+\lean{Separatrix.Dynamics.lemma_A_5_paper}\leanok
+\uses{fml:HJ}
+Let $R=R_0+1$, $\beta=(1+C_P)C_3$ and $\kappa\ge\kappa_0:=8\beta C_PR\|g\|_*$. Then for $|z|<R$
+the equation
+\begin{equation}\label{eq:A-fixed}
+w=w_0-B[N(w)],\qquad w_0=G[\partial_uA],
+\end{equation}
+has a solution $w\in X$, analytic in $(u,\theta,z)$, with $\|w\|\le2C_P\|g\|_*|z|h$.
+\end{lemma}
+\bpinfo{5}{Lemma A.5}{---}{formula (3.5)}{Lemma A.4}{---}

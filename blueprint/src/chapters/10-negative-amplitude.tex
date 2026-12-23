@@ -1,0 +1,510 @@
+\chapter{Section 12. The background cos 2 theta with negative amplitude}
+
+\setnodenum{(12.1)}
+\begin{formula}\label{fml:GB-negative}
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.1}\label{eq:GB-negative}
+\frac{G_B(\mu)}{2\pi}\ \ge\ \varkappa_0\,\frac{\sinh\lambda}{\lambda},\qquad
+\lambda=\frac{|\mu|}{\sqrt8},\qquad\varkappa_0=\frac{6142921}{102400000}.
+\end{equation}
+\end{formula}
+\fmlinfo{1-2+4}{Theorem 3}
+
+\setlean{proved for all complex $s$ except the real $s$ with $|s|\ge2$,
+\leanname{Separatrix.Laplace.lemma_12_1_Omega}, from the identities on $(0,1]$,
+\leanname{Separatrix.Borel.lemma_12_1_a}, \leanname{Separatrix.Borel.lemma_12_1_b}}
+\setnodenum{12.1}
+\begin{lemma}\label{lem:H-identities}
+\lean{Separatrix.Laplace.lemma_12_1_Omega}\leanok
+\uses{def:G}
+For all $n\in2\ZZ$ and $j\ge1$
+\begin{equation}\tag{12.3}\label{eq:EH-orders}
+\hE^{[n]}_{(j)}=\bigl(s*\exp_*\hat H\bigr)^{[n]}_{(j)},\qquad
+(n-s)^2\,\hat H^{[n]}_{(j)}=2\,\hE^{[n]}_{(j)}+\hE^{[n-2]}_{(j-1)}+\hE^{[n+2]}_{(j-1)} .
+\end{equation}
+\end{lemma}
+\bpinfo{2}{Lemma 12.1}{---}{Definition 1.1}{formula (11.13), Lemma 11.6, formula (11.15)}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Borel} (files \texttt{Lemma121.lean}, \texttt{EhatBridge.lean},
+\texttt{Lemma121Fun.lean}) on $(0,1]$, by a proof different from the paper's: there are no
+Laplace transforms. The series are elements of a ring: functions on $(0,1]$ with the convolution
+as product, the unit $\delta$, the modes $e^{in\theta}$ and power series in $z$. Multiplication of
+the mode $n$ by $n-s$ is a derivation $D$ of this ring. The definitions (1.8)--(1.10) give the
+integrated equation $D^2\hY=zM\cdot1+1*(2D\hY+\hQ)$, $\hQ=\hY\,D^2\hY-(D\hY)^2$, where $1$ is the
+constant function (Fubini's theorem). With $a=1*\hY$ one has $\hat H=2\sum_{\ell\ge1}a^{*\ell}/\ell$
+and $\hE=s*(\delta-a)^{-2}$, and both identities (12.3) follow by algebra:
+$\exp_*\hat H=(\delta-a)^{-2}$ and $D^2\hat H=2\hE+2zM\hE-2s$.
+
+For complex $s$ the functions $\hat H^{[n]}_{(j)}$ are defined by (12.2) with the convolution
+along the segment $[0,s]$ (\texttt{Separatrix/Laplace/PaperHhat.lean}). They are analytic outside the
+real $s$ with $|s|\ge2$, belong to the class $\mathbb A_2$ of Section~11, are nonnegative on $[0,2)$
+and $O(s)$ at zero (\leanname{Separatrix.Laplace.Hhat_class}). By the identity theorem for analytic
+functions both identities hold in this domain.
+\end{sloppypar}
+\end{proof}
+
+\setlean{definitions \leanname{Separatrix.Borel.Hsum}, \leanname{Separatrix.Borel.Esum}
+(with $\varepsilon=|\mu|$, sums in $[0,+\infty]$)}
+\setnodenum{(12.4)}
+\begin{formula}\label{fml:EH-sums}
+\lean{Separatrix.Borel.Hsum}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.4}\label{eq:EH-sums}
+E_k(s)=\sum_{j\ge0}|\mu|^j\,\hE^{[k]}_{(j)}(s),\qquad
+H_k(s)=\sum_{j\ge1}|\mu|^j\,\hat H^{[k]}_{(j)}(s),\qquad k\in2\ZZ .
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Proposition 12.9}
+
+\setlean{definition \leanname{Separatrix.Borel.Phi} (with $\varepsilon=2\sqrt2\,\lambda$), and
+\leanname{Separatrix.Borel.calE} for $\mathcal E$}
+\setnodenum{(12.5)}
+\begin{formula}\label{fml:Phi}
+\lean{Separatrix.Borel.Phi}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.5}\label{eq:Phi}
+\Phi[A]_k=\frac{2\bigl(\mathcal E[A]_k-s\,\mathbf 1_{k=0}\bigr)
++2\sqrt2\,\lambda\,\bigl(\mathcal E[A]_{k-2}+\mathcal E[A]_{k+2}\bigr)}{(k-s)^2},\qquad s\in(0,1].
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Lemma 12.3, Lemma 12.5}
+
+\setlean{(a) proved, \leanname{Separatrix.Borel.lemma_12_2_a}; (b) proved for $\mu<0$,
+\leanname{Separatrix.Borel.lemma_12_2_b}}
+\setnodenum{12.2}
+\begin{lemma}\label{lem:two-modes}
+\lean{Separatrix.Borel.lemma_12_2_a, Separatrix.Borel.lemma_12_2_b}\leanok
+\uses{def:G}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $E=\mathcal E[H]$ and $H=\Phi[H]$.
+\item The numbers $E_0(1)$ and $E_2(1)$ are finite, and
+\begin{equation}\tag{12.6}\label{eq:C3}
+\frac{G_B(\mu)}{2\pi}=E_0(1)-E_2(1).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\bpinfo{2}{Lemma 12.2}{---}{Definition 1.1}{Lemma 12.1, Theorem 4}{---}
+\begin{proof}
+Part (a) is formalized in \texttt{Separatrix/Borel}
+(files \texttt{Families.lean}, \texttt{Graded.lean}, \texttt{FamBridge.lean},
+\texttt{Lemma122.lean}) as in the paper: the identities (12.3) are multiplied by $|\mu|^j$ and
+summed in $[0,+\infty]$. The step from (12.3) for the coefficients to $E=\mathcal E[H]$ uses that
+for nonnegative functions the convolution of the ring of Lemma~12.1 is the convolution in
+$[0,+\infty]$ (\texttt{gr\_mul}). Part (b) is formalized in
+\texttt{Theorem3.lean} via Proposition~12.9 instead of Theorem~4. Proposition~12.9 with the
+certificate gives $E_0(1),E_2(1)<\infty$ for every $\mu<0$ (\texttt{Esum\_one\_ne\_top}), so the
+series (1.16) converges absolutely for every real $\mu$, and (12.6) follows from
+$\hE^{[0]}_{(j)}=0$ for odd $j$ and $\hE^{[2]}_{(j)}=0$ for even $j$
+(\texttt{Ehat\_cos\_two\_eq\_zero}, proved by induction on $j$).
+\end{proof}
+
+\setlean{proved, \leanname{Separatrix.Borel.lemma_12_3}}
+\setnodenum{12.3}
+\begin{lemma}[minimality]\label{lem:minimal}
+\lean{Separatrix.Borel.lemma_12_3}\leanok
+\uses{def:G}
+The sequence $\Phi^n[0]$ is nondecreasing and converges to $H$ pointwise on $(0,1]$.
+Consequently, if $0\le A\le H$, then $\Phi^n[A]\to H$.
+\end{lemma}
+\bpinfo{2}{Lemma 12.3}{---}{Definition 1.1}{formula (12.5), Lemma 12.1, formula (12.7)}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Borel/Minimal.lean} along the lines of the paper. The iterates
+are series in powers of $|\mu|$: their coefficients are graded families, on which $\Phi$ acts as
+\texttt{PhiG} (\texttt{ev\_PhiG}). The coefficients increase to a fixed point of \texttt{PhiG} by
+monotone convergence; the coefficients $\hat H_{(j)}$ are a fixed point by Lemma~12.1. In the
+order $j$ both satisfy $x_j=\mathsf L x_j+\mathsf G_j$ with the same $\mathsf G_j$, and
+$\mathsf L$ is of Volterra type: $0\le g\le Cs$ implies $\mathsf L g\le\frac C2 s$. Instead of
+the series $\sum_m\mathsf L^m\mathsf G_j$ of the paper, the difference $d$ of the two solutions
+satisfies $d=\mathsf L d$ and vanishes. In the second statement the inequality $A\le H$ is
+required on $(0,1]$ only.
+\end{sloppypar}
+\end{proof}
+
+\setlean{in the form \leanname{Separatrix.Borel.PhiG_eq}, \leanname{Separatrix.Borel.RestG_eq}}
+\setnodenum{(12.7)}
+\begin{formula}\label{fml:order-recursion}
+\lean{Separatrix.Borel.PhiG_eq}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.7}\label{eq:order-recursion}
+\mathsf h^{(n+1)}_j=\mathsf L\,\mathsf h^{(n)}_j+\mathsf G_j\bigl(\mathsf h^{(n)}_1,\dots,\mathsf h^{(n)}_{j-1}\bigr),
+\qquad(\mathsf L\,g)_k=\frac{2\,(s*g_k)}{(k-s)^2},
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Lemma 12.3}
+
+\setlean{proved, \leanname{Separatrix.Borel.identity_12_9_a}, \leanname{Separatrix.Borel.identity_12_9_b}; in every order in $|\mu|$: \leanname{Separatrix.Borel.calEG_gr_XbZ}, \leanname{Separatrix.Borel.gr_XbZ_eq}}
+\setnodenum{(12.9)}
+\begin{formula}\label{fml:scalar-eq}
+\lean{Separatrix.Borel.identity_12_9_a, Separatrix.Borel.identity_12_9_b}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.9}\label{eq:scalar-eq}
+Z_b=s*\exp_*X_b,\qquad s^2X_b=2\,(Z_b-s)+4\lambda^2\,Z_b*Z_b .
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Lemma 12.4, Lemma 12.5}
+
+\setlean{proved, \leanname{Separatrix.Borel.lemma_12_4}}
+\setnodenum{12.4}
+\begin{lemma}\label{lem:zero-mode}
+\lean{Separatrix.Borel.lemma_12_4}\leanok
+\uses{def:G,fml:scalar-eq}
+On $(0,1]$
+\begin{equation}\tag{12.10}\label{eq:zero-mode}
+H_0\ge X_b,\qquad E_0\ge Z_b,\qquad H_{\pm2}\ge\frac{2\sqrt2\,\lambda\,Z_b}{(2\mp s)^2}.
+\end{equation}
+\end{lemma}
+\bpinfo{2}{Lemma 12.4}{---}{Definition 1.1, formula (12.9)}{Lemma 12.2, formula (12.12), formula (12.9)}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Borel/Lemma124.lean} along the lines of the paper, for
+$\lambda>0$. The inequalities (12.11) and (12.12) are proved for the coefficients of the series in
+$|\mu|$ (\texttt{gmul\_calEG\_le}, \texttt{x0\_ineq}); the products of families are rearranged
+with the commutativity and associativity of the convolution in $[0,+\infty]$
+(\texttt{FamAlgebra.lean}). The identities (12.9) are proved order by order in the convolution
+algebra of Lemma~12.1, where $X_b=-\log_*(\delta-\lambda^2s)$ and
+$Z_b=s*(\delta-\lambda^2s)^{-1}$ (\texttt{XbZb.lean}), instead of the Laplace transform. Instead
+of the Neumann series $(1-\mathsf L_0)^{-1}=\sum_m\mathsf L_0^m$, the iterates of
+$g\mapsto\mathsf L_0g+\mathsf g_j$ are compared with $X_j$, using $\mathsf L_0g\le\frac C2s$
+for $0\le g\le Cs$ (\texttt{le\_of\_L0}).
+\end{sloppypar}
+\end{proof}
+
+\setlean{in every order in $|\mu|$, \leanname{Separatrix.Borel.x0_ineq}}
+\setnodenum{(12.12)}
+\begin{formula}\label{fml:X-ineq}
+\lean{Separatrix.Borel.x0_ineq}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.12}\label{eq:X-ineq}
+s^2X=2\,(E_0-s)+2\sqrt2\,\lambda\,(E_2+E_{-2})\ \ge\ 2\,(Z-s)+4\lambda^2\,Z*Z .
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Lemma 12.4}
+
+\setlean{definitions \leanname{Separatrix.Borel.remW}, \leanname{Separatrix.Borel.remU}, \leanname{Separatrix.Borel.remN}, \leanname{Separatrix.Borel.remS}, \leanname{Separatrix.Borel.remD} (subtractions in $[0,+\infty]$)}
+\setnodenum{(12.14)}
+\begin{formula}\label{fml:remainders}
+\lean{Separatrix.Borel.remW, Separatrix.Borel.remU, Separatrix.Borel.remN, Separatrix.Borel.remS, Separatrix.Borel.remD}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.14}\label{eq:remainders}
+\begin{gathered}
+W_k=e^{-\lambda s}\bigl(A_k-X_b\,\mathbf 1_{k=0}\bigr),\qquad U=\exp_*W-\delta,\qquad N=U-W,\\
+S=W_0,\qquad D_{\pm2}=W_{\pm2}-\ell_\pm f,\qquad D_k=W_k\ \ (k\ne0,\pm2),\qquad D_0=0 .
+\end{gathered}
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Lemma 12.6, Lemma 12.8}
+
+\setlean{proved, \leanname{Separatrix.Borel.sv_expP2}; for the sums over classes \leanname{Separatrix.Borel.cls_sv_expP2}}
+\setnodenum{(12.15)}
+\begin{formula}\label{fml:N-eq}
+\lean{Separatrix.Borel.sv_expP2}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.15}\label{eq:N-eq}
+sN=(sW)*U=(sW)*(W+N).
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Proposition 12.9}
+
+\setlean{definition \leanname{Separatrix.Borel.dtil}; the second expression and $\tilde d\ge0$: \leanname{Separatrix.Borel.dtil_eq}, \leanname{Separatrix.Borel.dtil_nonneg}}
+\setnodenum{(12.17)}
+\begin{formula}\label{fml:d-tilde}
+\lean{Separatrix.Borel.dtil_eq}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.17}\label{eq:d-tilde}
+\tilde d(s)=\tfrac12\bigl(\ell_+(s)+\ell_-(s)-\sqrt2\bigr)=\frac{\sqrt2\,s^2(12-s^2)}{2\,(4-s^2)^2}\ \ge0 .
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Proposition 12.9}
+
+\setlean{proved, \leanname{Separatrix.Borel.lemma_12_5}; the clause that the values of $A'$ are
+finite: \leanname{Separatrix.Borel.lemma_12_5_fin}}
+\setnodenum{12.5}
+\begin{lemma}\label{lem:transform}
+\lean{Separatrix.Borel.lemma_12_5, Separatrix.Borel.lemma_12_5_fin}\leanok
+\uses{def:G}
+Let a family $A$ be admissible, let $W$, $U$, $N$, $D$, $S$ be its remainders and $A'=\Phi[A]$.
+Then
+\begin{equation}\tag{12.18}\label{eq:C8}
+\lambda\,e^{-\lambda s}\,\mathcal E[A]_k=f\,\mathbf 1_{k=0}+f*U_k,
+\end{equation}
+$A'\ge H^{(0)}$, the values of $A'$ are finite, and the remainders $D'$, $S'$ of the family $A'$
+are
+\begin{equation}\tag{12.19}\label{eq:C9}
+\begin{aligned}
+D'_k&=\frac2{(k-s)^2}\,\mathcal T_\lambda\bigl[U_k,\ U_{k-2}+U_{k+2}\bigr]\qquad(k\ne0),\\
+s^2S'&=2\,\mathcal T_\lambda\bigl[U_0,\ 2\tilde d\,f+D_2+D_{-2}+N_2+N_{-2}\bigr].
+\end{aligned}
+\end{equation}
+\end{lemma}
+\bpinfo{2}{Lemma 12.5}{---}{Definition 1.1}{formula (12.9), formula (12.5)}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Borel/Lemma125.lean} along the lines of the paper, for a
+measurable family $A\ge H^{(0)}$ on $(0,1]$; the bound for the sum over the modes is not needed.
+The subtractions in (12.14) are those of $[0,+\infty]$, and $U$, $N$ are the sums over $r\ge1$,
+$r\ge2$ of $W^{*r}/r!$. The exponential of a sum, the automorphism $e^{\lambda s}$ and the
+derivation $s$ of the convolution algebra are in \texttt{FamExp.lean}. The subtraction of the
+second identity (12.9) is replaced by adding it, followed by the cancellation of the finite term
+$4f*f$. The clause that the values of $A'$ are finite is \texttt{lemma\_12\_5\_fin} in
+\texttt{Lemma125Fin.lean}, proved directly rather than from (12.19). If the sum over the modes of
+$A$ is at most $C$ on $(0,1]$, then the sum over the modes of $s*A^{*r}$ is at most $C^r$, so that
+$\mathcal E[A]\le e^C$ and $\Phi[A]$ is finite in the even modes. The bound $A\ge H^{(0)}$ is not
+needed for this clause.
+\end{sloppypar}
+\end{proof}
+
+\setlean{proved, \leanname{Separatrix.Borel.lemma_12_6}}
+\setnodenum{12.6}
+\begin{lemma}[sufficient condition]\label{lem:sufficient}
+\lean{Separatrix.Borel.lemma_12_6}\leanok
+\uses{def:G,fml:remainders}
+Let the family $H$ be admissible, let $U$ be its remainder, and let $\int_0^1U_2(s)\,ds\le m<1$.
+Then
+\[
+\frac{G_B(\mu)}{2\pi}\ \ge\ (1-m)\,\frac{\sinh\lambda}{\lambda}.
+\]
+\end{lemma}
+\bpinfo{2}{Lemma 12.6}{---}{Definition 1.1, formula (12.14)}{Lemma 12.2, Lemma 12.5}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Theorem3.lean} as in the paper, for the family $H$ of Section~12 with
+$\lambda=|\mu|/\sqrt8$ and $m\ge0$; the hypothesis $m<1$ is not needed for the inequality.
+Admissibility of $H$ is not assumed: (12.18) holds for every measurable family $A\ge H^{(0)}$
+(\texttt{lemma\_12\_5}), and the finiteness of $E_0(1)$, $E_2(1)$ comes from
+\texttt{lemma\_12\_2\_b}.
+\end{sloppypar}
+\end{proof}
+
+\setlean{proved, \leanname{Separatrix.Borel.lemma_12_7}; the identity (12.20) without the subtraction: \leanname{Separatrix.Borel.lemma_12_7_eq}}
+\setnodenum{12.7}
+\begin{lemma}\label{lem:uniformity}
+\lean{Separatrix.Borel.lemma_12_7, Separatrix.Borel.lemma_12_7_eq}\leanok
+\uses{def:G}
+Let $e_\lambda(s)=e^{-2\lambda s}$. For functions $X$, $V$ on $(0,1]$ and any $\lambda>0$
+\begin{equation}\tag{12.20}\label{eq:U1}
+\mathcal T_\lambda[X,V]=\frac{\sqrt2}2\,1*V+e_\lambda*\Bigl[\,1*X-\frac{\sqrt2}2\,V\Bigr].
+\end{equation}
+Consequently, if $X,V\ge0$ and $1*X\le\tfrac{\sqrt2}2V$ on $(0,1]$, then
+$\mathcal T_\lambda[X,V]\le\tfrac{\sqrt2}2\,1*V$ for all $\lambda>0$.
+\end{lemma}
+\bpinfo{2}{Lemma 12.7}{---}{Definition 1.1}{---}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Borel/Lemma127.lean} as in the paper. For functions with
+values in $[0,+\infty]$ the identity (12.20) is written as
+$\mathcal T_\lambda[X,V]+\tfrac{\sqrt2}2\,e_\lambda*V=\tfrac{\sqrt2}2\,1*V+e_\lambda*(1*X)$; the
+consequence assumes $e_\lambda*V<\infty$.
+\end{sloppypar}
+\end{proof}
+
+\setlean{definitions \leanname{kfreq}, \leanname{K} (proved: Lemma 12.11)}
+\setnodenum{(12.21)}
+\begin{formula}\label{fml:K-i}
+\lean{Separatrix.Certificate.K}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.21}\label{eq:K-i}
+K_i(s)=\frac2{(k_i-s)^2},\qquad(k_0,\dots,k_5)=(12,\,2,\,4,\,6,\,-4,\,-2).
+\end{equation}
+\end{formula}
+\fmlinfo{1}{Lemma 12.8, Proposition 12.9, Lemma 12.11}
+
+\setlean{proved, \leanname{Separatrix.Borel.lemma_12_8}}
+\setnodenum{12.8}
+\begin{lemma}\label{lem:classes}
+\lean{Separatrix.Borel.lemma_12_8}\leanok
+\uses{lem:transform,def:G,fml:K-i}
+Under the assumptions of Lemma~\ref{lem:transform}
+\begin{equation}\tag{12.22}\label{eq:U2}
+\begin{aligned}
+W_{\langle i\rangle}&\le\frac{\sqrt2}{(2-s)^2}\,\mathbf 1_{i=1}+\frac{\sqrt2}{(2+s)^2}\,\mathbf 1_{i=5}
++D_{\langle i\rangle}+S\,\mathbf 1_{i=0},\\
+D'_{\langle i\rangle}&\le K_i\,\mathcal T_\lambda\bigl[U_{\langle i\rangle},\ U_{\langle i-1\rangle}+U_{\langle i+1\rangle}\bigr],\\
+s^2S'&\le2\,\mathcal T_\lambda\bigl[U_{\langle0\rangle},\ \tilde d+D_{\langle1\rangle}+D_{\langle5\rangle}+N_{\langle1\rangle}+N_{\langle5\rangle}\bigr],
+\end{aligned}
+\end{equation}
+where $U_{\langle\cdot\rangle}=\exp_*W_{\langle\cdot\rangle}-\delta$ and
+$N_{\langle\cdot\rangle}=U_{\langle\cdot\rangle}-W_{\langle\cdot\rangle}$.
+\end{lemma}
+\bpinfo{2}{Lemma 12.8}{Lemma 12.5}{Definition 1.1}{formula (12.14), Lemma 12.5}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Borel/Lemma127.lean} as in the paper. The sums over classes
+and their product are in \texttt{Classes.lean}; the bound $2/(k-s)^2\le K_i(s)$ for the
+frequencies of the class $i$ is \texttt{class\_bound}.
+\end{sloppypar}
+\end{proof}
+
+\setlean{definition \leanname{Majorants} (proved: Lemma 12.11)}
+\setnodenum{(12.23)}
+\begin{formula}\label{fml:majorants}
+\lean{Separatrix.Certificate.Majorants}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.23}\label{eq:majorants}
+\begin{gathered}
+\hat B_1\ge\frac{r_+}{(2-s)^2},\qquad\hat B_5\ge\frac{r_+}{(2+s)^2},\\
+\hat d\ge\frac{r_+\,s^2(12-s^2)}{2\,(4-s^2)^2},\qquad
+0\le\hat d_-\le\frac{r_-\,s^2(12-s^2)}{2\,(4-s^2)^2},
+\end{gathered}
+\end{equation}
+\end{formula}
+\fmlinfo{1}{Proposition 12.9, Lemma 12.11}
+
+\setlean{definitions \leanname{Wbar}, \leanname{Ubar}, \leanname{Rbar} (proved: Lemma 12.11)}
+\setnodenum{(12.24)}
+\begin{formula}\label{fml:upper-functions}
+\lean{Separatrix.Certificate.Ubar}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.24}\label{eq:upper-functions}
+\bar W_i=\hat B_i+\bar D_i+\bar S\,\mathbf 1_{i=0},\qquad\bar U_i=\bar W_i+\bar N_i,\qquad
+\bar R=\bar D_1+\bar D_5+\bar N_1+\bar N_5 .
+\end{equation}
+\end{formula}
+\fmlinfo{1}{Proposition 12.9, Lemma 12.11}
+
+\setlean{definitions \leanname{CondI}, \leanname{CondII} (proved: Lemma 12.11)}
+\setnodenum{(I), (II)}
+\begin{formula}\label{fml:cond-I}
+\lean{Separatrix.Certificate.CondI}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{align}
+&\bar D_i\ge K_i\,\frac{r_+}2\,1*\bigl(\bar U_{i-1}+\bar U_{i+1}\bigr),\qquad
+s\,\bar N_i\ge\sum_{h=0}^{5}(s\bar W_h)*\bar U_{i-h},\notag\\
+&s^2\bar S\ge r_+\,1*\bigl(\hat d+\bar R\bigr); \tag{I}\label{eq:cond-I}\\
+&1*\bar U_i\le\frac{r_-}2\,\bigl(\bar U_{i-1}+\bar U_{i+1}\bigr)\quad(i=0,\dots,5),\qquad
+1*\bar U_0\le\frac{r_-}2\,\bigl(\hat d_-+\bar R\bigr). \tag{II}\label{eq:cond-II}
+\end{align}
+\end{formula}
+\fmlinfo{1}{Proposition 12.9, Lemma 12.11}
+
+\setlean{proved for functions with values in $[0,+\infty]$, \leanname{Separatrix.Borel.prop_12_9}; its hypotheses for the functions (12.26) and (12.28) are proved in real form, \leanname{Separatrix.Certificate.prop_12_9_hypotheses}, and in $[0,+\infty]$, \leanname{Separatrix.Borel.certHyp}}
+\setnodenum{12.9}
+\begin{proposition}[comparison]\label{prop:comparison}
+\lean{Separatrix.Borel.prop_12_9}\leanok
+\uses{fml:cond-I,fml:EH-sums,def:G}
+Let conditions~\eqref{eq:cond-I} and~\eqref{eq:cond-II} hold. Then for every $\mu<0$ the family
+$H$ is admissible, and its remainders satisfy on $(0,1]$
+\begin{equation}\tag{12.25}\label{eq:comparison}
+D_{\langle i\rangle}\le\bar D_i,\qquad N_{\langle i\rangle}\le\bar N_i,\qquad S\le\bar S,\qquad
+U_{\langle i\rangle}\le\bar U_i\qquad(i=0,\dots,5).
+\end{equation}
+In particular, all the series~\eqref{eq:EH-sums} converge, and
+$\int_0^1U_2(s)\,ds\le\int_0^1\bar U_1(s)\,ds$.
+\end{proposition}
+\bpinfo{2}{Proposition 12.9}{formula (I), (II), formula (12.4)}{Definition 1.1}{Lemma 12.8, formula (12.23), formula (12.15), formula (I), (II), Lemma 12.7, formula (12.17), Lemma 12.5, Lemma 12.4, Lemma 12.3}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Borel/Prop129.lean} along the lines of the paper. One change:
+the bound $N_{\langle i\rangle}\le\bar N_i$ is proved by induction on the number of terms of the
+partial sums of $N=\sum_{r\ge2}W^{*r}/r!$, using (12.15) and the second condition (I), instead of
+$N=\sum_{m\ge1}\mathsf K^mW$. The passage to the limit uses that the iterates $H^{(n)}$ increase
+(Lemma~12.5) and Lemma~12.3, so that the remainders of $H$ are the suprema of those of $H^{(n)}$.
+\end{sloppypar}
+\end{proof}
+
+\setlean{definitions \leanname{B1hat}, \leanname{B5hat}, \leanname{dhat}, \leanname{dhatMinus}}
+\setnodenum{(12.26)}
+\begin{formula}\label{fml:poly-majorants}
+\lean{Separatrix.Certificate.B1hat}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.26}\label{eq:poly-majorants}
+\begin{aligned}
+\hat B_1&=\frac{r_+}4\Bigl[\sum_{k=0}^{6}(k+1)\Bigl(\frac s2\Bigr)^k+\frac9{64}\,s^7\Bigr],\\
+\hat B_5&=\frac{r_+}4\sum_{k=0}^{6}(k+1)\Bigl(-\frac s2\Bigr)^k,\\
+\hat d&=\frac{r_+}2\cdot\frac{s^2(12-s^2)}{16}\Bigl[1+\frac{s^2}2+\frac{3s^4}{16}+\frac{13}{144}\,s^6\Bigr],\\
+\hat d_-&=\frac{r_-}2\cdot\frac{s^2(12-s^2)}{16}\Bigl[1+\frac{s^2}2+\frac{3s^4}{16}\Bigr].
+\end{aligned}
+\end{equation}
+\end{formula}
+\fmlinfo{1}{Lemma 12.11}
+
+\setlean{proved: \leanname{Separatrix.Certificate.factorizations}}
+\setnodenum{(12.27)}
+\begin{formula}\label{fml:factorizations}
+\lean{Separatrix.Certificate.factorizations}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.27}\label{eq:factorizations}
+\begin{aligned}
+\hat B_1\,(2-s)^2-r_+&=\frac{r_+}{256}\,s^7(1-s)(20-9s),\\
+\hat B_5\,(2+s)^2-r_+&=\frac{r_+}{256}\,s^7(16+7s),\\
+2\,(4-s^2)^2\,\hat d-r_+\,s^2(12-s^2)&=\frac{r_+}{2304}\,s^8(12-s^2)(1-s^2)(64-13s^2),\\
+r_-\,s^2(12-s^2)-2\,(4-s^2)^2\,\hat d_-&=\frac{r_-}{256}\,s^8(12-s^2)(16-3s^2),
+\end{aligned}
+\end{equation}
+\end{formula}
+\fmlinfo{1}{the inequalities (12.23) in the paper}
+
+\setlean{definitions \leanname{Dbar}, \leanname{Nbar}, \leanname{Sbar}, \leanname{pexp}}
+\setnodenum{(12.28)}
+\begin{formula}\label{fml:poly-upper}
+\lean{Separatrix.Certificate.Dbar}\leanok
+A displayed formula of Section 12 outside the statements:
+\begin{equation}\tag{12.28}\label{eq:poly-upper}
+\bar D_i=s^{p_i}\,g^D_i(s),\qquad\bar N_i=s^{p_i}\,g^N_i(s),\qquad\bar S=s\,g^S(s),
+\end{equation}
+\end{formula}
+\fmlinfo{1}{Lemma 12.11}
+
+\renewcommand{\thetable}{2}
+\setlean{definitions \leanname{tabD}, \leanname{tabN}, \leanname{tabS}}
+\setnodenum{Table 2}
+\begin{formula}\label{dat:certificate}
+\lean{Separatrix.Certificate.tabD}\leanok
+The data of Lemma 12.11 (Table 2 of the paper).
+\end{formula}
+\begin{table}[H]
+\caption{Coefficients of $1$, $s$, $s^2$, $s^3$ in the polynomials $g^D_i$, $g^N_i$, $g^S$,
+given as numerators of fractions with denominator $10^4$. For example,
+$g^S(s)=0.5132+0.0409\,s+0.0071\,s^2+0.2285\,s^3$.}
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c@{\qquad}rrrr@{\qquad\quad}rrrr@{}}
+\toprule
+$i$ & \multicolumn{4}{c}{$g^D_i$} & \multicolumn{4}{c}{$g^N_i$} \\
+\midrule
+0 & 73 & 24 & $-15$ & 70 & 1302 & 299 & $-152$ & 1647 \\
+1 & 1334 & 3252 & $-5707$ & 9421 & 1147 & 502 & $-30$ & 803 \\
+2 & 320 & 550 & $-635$ & 1326 & 642 & 1079 & $-1095$ & 2639 \\
+3 & 40 & 21 & $-9$ & 49 & 202 & 40 & 4 & 231 \\
+4 & 328 & $-313$ & 229 & $-56$ & 655 & $-610$ & 484 & $-46$ \\
+5 & 1393 & $-1438$ & 1108 & $-304$ & 1150 & $-344$ & 303 & 110 \\
+\midrule
+\multicolumn{9}{@{}l}{$g^S$:\quad 5132,\ \ 409,\ \ 71,\ \ 2285} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\fmlinfo{1}{Lemma 12.11}
+
+\setlean{proved, \leanname{Separatrix.Certificate.lemma_12_11}; in the form needed by
+Proposition~12.9 (values in $[0,+\infty]$): \leanname{Separatrix.Borel.certHyp},
+\leanname{Separatrix.Borel.lintegral_cUb_one}}
+\setnodenum{12.11}
+\begin{lemma}[certificate]\label{lem:certificate}
+\lean{Separatrix.Certificate.lemma_12_11}\leanok
+\uses{fml:poly-upper,fml:poly-majorants,fml:cond-I,dat:certificate,def:G,fml:majorants,fml:K-i,fml:upper-functions}
+The polynomials $g^D_i$, $g^N_i$, $g^S$ are positive on $[0,1]$. The
+functions~\eqref{eq:poly-upper} together with the majorants~\eqref{eq:poly-majorants} satisfy
+conditions~\eqref{eq:cond-I} and~\eqref{eq:cond-II}, and inequalities~\eqref{eq:cond-I} are
+strict. Moreover,
+\begin{equation}\tag{12.29}\label{eq:m-prime}
+\int_0^1\bar U_1(s)\,ds=\frac{96257079}{102400000}=1-\varkappa_0<0.9401 .
+\end{equation}
+\end{lemma}
+\bpinfo{1}{Lemma 12.11}{formula (12.28), formula (12.26), formula (I), (II), Table 2}{Definition 1.1, formula (12.23)}{formula (I), (II), formula (12.23)}{\S~B}
+\begin{proof}
+Formalized in \texttt{Separatrix/Certificate/Lemma.lean}. The Lean statement
+also contains the inequalities (12.23), which the paper derives from (12.27). The kernel of Lean
+computes the 37 polynomials of Appendix~B from the definitions and checks, for each of them, a
+certificate in Bernstein form; the convolutions are computed by the formula
+$s^x*s^y=x!\,y!\,s^{x+y+1}/(x+y+1)!$, which is proved in Lean as the Beta integral. The proof
+uses only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+
+Proposition~12.9 also needs that the majorants (12.26) are bounded and measurable on $(0,1]$ and
+that the functions (12.28) are nonnegative, bounded and measurable there. The lemma does not
+state this; it is proved in \leanname{Separatrix.Certificate.regularity}, and
+\leanname{Separatrix.Certificate.prop_12_9_hypotheses} collects all the hypotheses of
+Proposition~12.9 for these functions. The formulas (B.1) and (B.5) of Appendix~B are proved as
+printed, in \leanname{Ubar_one_formula} and \leanname{QD1_formula}; the latter is stated through
+the definition (B.3) of $\mathsf Q^D_1$.
+\end{proof}

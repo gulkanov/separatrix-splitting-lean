@@ -1,0 +1,130 @@
+\chapter{Section 6. Generating functions and the splitting determinant}
+
+\setlean{the integral (6.1) enters the bound of item 1 of Lemma~\ref{lem:genfun},
+\leanname{Separatrix.Dynamics.lemma_6_1_item1}, and the first variation formula,
+\leanname{Separatrix.Dynamics.first_variation}; the derivative of $T^s(u)=-T^u(-u)$ in $u$,
+\leanname{Separatrix.Dynamics.hasDerivAt_Ts}}
+\setnodenum{(6.1)}
+\begin{formula}\label{fml:Tu-def}
+A displayed formula of Section 6 outside the statements:
+\begin{equation}\tag{6.1}\label{eq:Tu-def}
+\begin{gathered}
+T^u(u,\alpha)=\int_{-\infty}^0\Bigl[\tfrac12\,p(t)^2+K(\alpha+\omega t)\bigl(1-\cos q(t)\bigr)\Bigr]dt,\\
+T^s(u,\alpha)=-T^u(-u,-\alpha),
+\end{gathered}
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 6.1, Remark 6.2}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.lemma_6_1} (items 1--5) and
+\leanname{Separatrix.Dynamics.lemma_6_1_item5_real} (the gradient of $\cD(0,\alpha)$ for real amplitudes). The function
+$T^u$ is \leanname{Separatrix.Dynamics.TuW}; the integral (6.1) along the half-trajectory is a part of the lemma}
+\setnodenum{6.1}
+\begin{lemma}\label{lem:genfun}
+\lean{Separatrix.Dynamics.lemma_6_1, Separatrix.Dynamics.lemma_6_1_item5_real}\leanok
+Under the above assumptions the following holds.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item The function $T^u$ is analytic in $(u,\alpha,z,\eps)$, and $|T^u|\le C_5/\delta(u)$. In
+particular, $|\cD|\le2C_5/(4\kappa h)$ on $\mathcal N_\kappa\times\TT^2_\sigma$.
+\item $\partial_uT^u=\psi_0\,p^u$ and
+\begin{equation}\tag{6.3}\label{eq:first-variation}
+\begin{gathered}
+\partial_{\alpha_i}T^u=\int_{-\infty}^0\partial_{\alpha_i}K(\alpha+\omega t)\bigl(1-\cos q(t)\bigr)\,dt,\\
+\partial_{\eps_i}T^u=\int_{-\infty}^0f_i(\alpha+\omega t)\bigl(1-\cos q(t)\bigr)\,dt .
+\end{gathered}
+\end{equation}
+The second formula is the first variation with respect to the amplitude of the weak term
+$\eps_if_i$.
+\item The function $T^u$ satisfies the Hamilton--Jacobi equation
+\begin{equation}\tag{6.4}\label{eq:HJ-qp}
+\omega\cdot\partial_\alpha T^u+\frac{(\partial_uT^u)^2}{2\psi_0^2}-K(\alpha)\,\frac{\psi_0^2}2=0 .
+\end{equation}
+The function $T^s$ satisfies the same equation, and $\partial_uT^s=\psi_0\,p^s$.
+\item The difference $\cD$ satisfies the transport equation
+\begin{equation}\tag{6.5}\label{eq:transport}
+\bigl[(1+E)\,\partial_u+\omega\cdot\partial_\alpha\bigr]\cD=0,\qquad 1+E=\frac{p^u+p^s}{2\psi_0}.
+\end{equation}
+\item $\cD(0,\alpha)=T^u(0,\alpha)+T^u(0,-\alpha)$, and this function is even in $\alpha$. The
+vector $\partial_\alpha\cD(0,\alpha)$ is the difference of the dimensionless actions of the
+unstable and stable manifolds on the section $q=\pi$, that is,
+$\partial_\alpha\cD(0,\alpha)=\tilde A^u(\alpha)-\tilde A^s(\alpha)$.
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 6.1}{---}{---}{Lemma 5.3, Lemma 5.2, formula (6.1), Lemma 5.1, formula (5.10), formula (2.4)}{\S~5.2}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.remark_6_2_paper}}
+\setnodenum{6.2}
+\begin{remark}\label{rem:periodic-T}
+\lean{Separatrix.Dynamics.remark_6_2_paper, Separatrix.Dynamics.remark_6_2}\leanok
+\uses{fml:Tu-def,fml:HJ,lem:genfun,prop:E1}
+If there is no weak perturbation ($V=0$), the perturbed solution coincides with the background
+one, and $p^u=p^u_B=\psi_0(1+E^u)$. Then the derivative $\partial_uT^u$ of the
+function~\eqref{eq:Tu-def} coincides with the derivative of the function $T^u$ from (E1), and by
+equations~\eqref{eq:HJ} and~\eqref{eq:HJ-qp} the derivatives in $\theta$ coincide as well. Hence
+these two functions differ by a constant, and using the same notation for them causes no
+confusion, because only derivatives are used throughout.
+\end{remark}
+\bpinfo{4}{Remark 6.2}{formula (6.1), formula (3.5), Lemma 6.1, Proposition 3.1}{---}{---}{---}
+\begin{proof}
+No proof environment in the paper; see the text around Remark 6.2.
+\end{proof}
+
+\setlean{definition \leanname{Separatrix.Dynamics.FdetW}; for real amplitudes it is the determinant (2.5) of the
+actions along the trajectories, \leanname{Separatrix.Dynamics.Two.SmallSol.splitDet_eq}. The analyticity of $F$ and of the matrix
+$\partial_\alpha^2\cD(0,0)$ in the amplitudes, with bounds uniform in $h$ (Section 6.2):
+\leanname{Separatrix.Dynamics.FdetW_analytic}}
+\setnodenum{6.3}
+\begin{definition}\label{def:F}
+\lean{Separatrix.Dynamics.FdetW, Separatrix.Dynamics.FdetW_analytic}\leanok
+\uses{fml:A}
+\lean{Separatrix.Dynamics.splitDet_eq_hessian}
+The \emph{splitting determinant} of equation~\eqref{eq:A} is
+\begin{equation}\tag{6.7}\label{eq:F-hessian}
+F=\det\partial_\alpha^2\cD(0,0).
+\end{equation}
+\end{definition}
+\bpinfo{4}{Definition 6.3}{formula (2.7)}{---}{---}{---}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.lemma_6_4}: for $|u|\le a/64$ the functions $p^u$, $T^u$, $\cD$
+and the determinant $F$ of the two decompositions coincide}
+\setnodenum{6.4}
+\begin{lemma}\label{lem:splitting}
+\lean{Separatrix.Dynamics.lemma_6_4}\leanok
+\uses{lem:geometry,lem:continuation}
+\lean{Separatrix.Dynamics.lemma_6_4_step1, Separatrix.Dynamics.lemma_6_4_step2, Separatrix.Dynamics.lemma_6_4_step3}
+Let
+\[
+K=1+z^{(1)}g^{(1)}(\theta)+V^{(1)}(\alpha)=1+z^{(2)}g^{(2)}(\theta)+V^{(2)}(\alpha)
+\]
+be two decompositions of the same function, where $g^{(i)}$ are real even trigonometric
+polynomials with zero mean (a zero background is allowed), $|z^{(i)}|\le R_0$, and $V^{(i)}$ are
+the weak parts. We write $\eps^{(i)}$ for the collection of the amplitudes in $V^{(i)}$, so that
+$|\eps^{(i)}|$ is the sum of their absolute values. Let the constants of
+Lemmas~\ref{lem:geometry}--\ref{lem:continuation} be chosen
+common to both decompositions, as described in Section~\paperq{3.3}: common $R_0$,
+$\sigma$, $q_1$, $\varpi_0$, $\varrho_1'$, $t_*$, $\kappa$, and $e_1$, $e_2$ the smaller of the
+two. There exist $e_3\in(0,e_2]$ and $\tilde h_4>0$ (not larger than the thresholds of
+Lemmas~\ref{lem:geometry}--\ref{lem:continuation} for both decompositions) such that for
+$|\eps^{(1)}|,|\eps^{(2)}|\le e_3$, $h<\tilde h_4$, $|u|\le a/64$ and $\alpha\in\TT^2_\sigma$ the
+graphs of the two constructions coincide:
+\begin{equation}\tag{6.8}\label{eq:splitting-indep}
+p^u_{(1)}(u,\alpha)=p^u_{(2)}(u,\alpha).
+\end{equation}
+Consequently, for $|u|\le a/64$ the functions $T^u(u,\alpha)$ and $\cD(u,\alpha)$ of the two
+constructions coincide, and hence so does the determinant $F$.
+\end{lemma}
+\bpinfo{4}{Lemma 6.4}{Lemma 5.1, Lemma 5.3}{---}{Lemma 5.2, formula (2.7), formula (5.6), formula (6.9), Lemma 5.3, Lemma 5.1}{---}
+
+\setlean{for $|q_*|\le r/4$ ($r=2q_1$), with $\varpi_i$, $V_i$ functions of time, $\varpi_i'=m_i$ and
+$m_1+V_1=m_2+V_2$ (the same equation \eqref{eq:A}): \leanname{Separatrix.Dynamics.lemma_6_4_step1};
+on the way, the canonical solution of Lemma~\ref{lem:local}(1) solves equation \eqref{eq:A},
+\leanname{Separatrix.Dynamics.locSol_pendulum}}
+\setnodenum{(6.9)}
+\begin{formula}\label{fml:local-graphs-coincide}
+\lean{Separatrix.Dynamics.lemma_6_4_step1}
+A displayed formula of Section 6 outside the statements:
+\begin{equation}\tag{6.9}\label{eq:local-graphs-coincide}
+\Gamma_1(q_*,\alpha)+\varpi_1(0)\sin q_*=\Gamma_2(q_*,\alpha)+\varpi_2(0)\sin q_* .
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 6.4}

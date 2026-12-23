@@ -1,0 +1,161 @@
+\chapter{Section 2-4. The dimensionless problem, the periodic problem, outline}
+
+\setnodenum{(2.1)}
+\begin{formula}\label{fml:params}
+A displayed formula of Section 2 outside the statements:
+\begin{equation}\tag{2.1}\label{eq:params}
+\mu=\frac{\epsp}{Jg^2},\qquad\tau=\frac{\eps}{Jg^2},\qquad h=\frac{g\sqrt\eta}{\bom_2},\qquad
+\nu=\frac{\bom_1\sqrt\eta}{g}.
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Theorem 1}
+
+\setnodenum{(2.4)}
+\begin{formula}\label{fml:Au-dimless}
+A displayed formula of Section 2 outside the statements:
+\begin{equation}\tag{2.4}\label{eq:Au-dimless}
+\tilde A^u_i(\alpha)=\int_{-\infty}^0\partial_{\alpha_i}K(\alpha+\omega t)\,\bigl(1-\cos q(t)\bigr)\,dt,
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 6.1}
+
+\setnodenum{(2.6)}
+\begin{formula}\label{fml:Delta-F}
+A displayed formula of Section 2 outside the statements:
+\begin{equation}\tag{2.6}\label{eq:Delta-F}
+\Delta=(Jg)^2F .
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Theorem 1}
+
+\setnodenum{(2.7)}
+\begin{formula}\label{fml:A}
+A displayed formula of Section 2 outside the statements:
+\begin{equation}\tag{2.7}\label{eq:A}
+\begin{gathered}
+q''=K(\alpha+\omega t)\,\sin q,\qquad K(\alpha)=1+zM(\theta)+V(\alpha),\\
+\alpha=(x,\theta),\quad\omega=(\nu,1/h).
+\end{gathered}
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Proposition 2.1, Proposition 2.2, Proposition 3.1, Proposition 3.2, Lemma 5.1, Lemma 5.2, Lemma 5.3, Definition 6.3, Lemma 6.4, Lemma 7.3}
+
+\setlean{\textbf{proved without hypotheses}, with $P=2$ instead of $98$: for the splitting determinant (2.5) of the
+trajectories and real $\tau$, \leanname{Separatrix.Main.prop_2_1}; for complex $\tau$ and $F=\det\partial_\alpha^2\cD(0,0)$,
+\leanname{Separatrix.Dynamics.prop_2_1}. The inputs of Section~10.1 are \leanname{Separatrix.Dynamics.Two.section_10_inputs} and
+\leanname{Separatrix.Dynamics.Two.formula_10_4_complex}}
+\setnodenum{2.1}
+\begin{proposition}[general even perturbations]\label{thm:Qprime}
+\lean{Separatrix.Main.prop_2_1, Separatrix.Dynamics.prop_2_1}\leanok
+\uses{fml:Af-pf,fml:A,thm:series}
+Let $M(\theta)$ be a real even trigonometric polynomial with zero mean and period $\pi$, let
+$f(x,\theta)$ be a real even trigonometric polynomial, and let $A_f$ and $p_f$ be defined
+by~\eqref{eq:Af-pf}. Let $K=1+\mu M(\theta)+\tau f(x,\theta)$ in equation~\eqref{eq:A}, and let
+the numbers $\nu_0>0$ and $R_0>0$ be fixed. There is an absolute constant $P$ (one can take
+$P=98$) such that, as $h\to0$,
+\begin{equation}\tag{2.9}\label{eq:Qprime}
+F=\bigl(-8A_f\,G_{M,p_f}(\mu)+o(1)\bigr)\,\tau^2L_h
+\end{equation}
+uniformly in real $\mu\in[-R_0,R_0]$, in $\nu$ with $|\nu|\le\nu_0h$ and in $\tau$ with
+\begin{equation}\tag{2.10}\label{eq:tau-range}
+e^{-a/(2h)}\le|\tau|\le h^{3P+2}.
+\end{equation}
+Here $G_{M,p}$ is the entire function of Theorem~\ref{thm:series}. The amplitude $\tau$ may be
+complex.
+\end{proposition}
+\bpinfo{4}{Proposition 2.1}{formula (1.6), formula (2.7), Theorem 4}{---}{Lemma 7.3, Lemma 6.1, Lemma 9.1, Lemma 9.2, Lemma 10.1, formula (10.2), formula (10.3), formula (10.6), formula (10.4)}{\S~10.3, \S~6.2, \S~10.1, \S~5, \S~9}
+
+\setlean{\textbf{proved without hypotheses}, with $P=2$: for real $s$, $r$ and the splitting determinant (2.5),
+\leanname{Separatrix.Main.prop_2_2}; for complex $s$, $r$, \leanname{Separatrix.Dynamics.prop_2_2}. Remark~2.4 (the original variables) is
+\leanname{Separatrix.Main.remark_2_4}}
+\setnodenum{2.2}
+\begin{proposition}[two independent weak amplitudes]\label{thm:Q}
+\lean{Separatrix.Main.prop_2_2, Separatrix.Dynamics.prop_2_2, Separatrix.Main.remark_2_4}\leanok
+\uses{fml:A,thm:example,thm:Qprime}
+Let $M=\cos4\theta$ in equation~\eqref{eq:A}, let the amplitude $z=\mu$ be real, and let
+$V=s\cos x+r\cos\theta$. Then for every fixed $\mu$, as $h\to0$,
+\begin{equation}\tag{2.11}\label{eq:Q}
+F=\bigl(8\,G(\mu)+o(1)\bigr)\,s\,r\,L_h
+\end{equation}
+uniformly in $\nu$ with $|\nu|\le\nu_0h$ and in complex amplitudes $s$, $r$ such that
+\begin{equation}\tag{2.12}\label{eq:sr-range}
+s\ne0,\qquad|s|,|r|\le h^{3P+2},\qquad|r|\ge e^{-2a/h}.
+\end{equation}
+Here $G=G_{\cos4\theta,\cos\theta}$ is the function of Theorem~\ref{thm:example}, and $P$ is the
+constant of Proposition~\ref{thm:Qprime}.
+\end{proposition}
+\bpinfo{4}{Proposition 2.2}{formula (2.7), Theorem 2, Proposition 2.1}{---}{Lemma 6.1, formula (10.8), formula (10.9), Lemma 7.3, Lemma 10.1, Lemma 9.2, formula (10.10), Corollary 9.4}{---}
+
+\setnodenum{(3.5)}
+\begin{formula}\label{fml:HJ}
+A displayed formula of Section 3 outside the statements:
+\begin{equation}\tag{3.5}\label{eq:HJ}
+\frac1h\,\partial_\theta T+\frac{(\partial_uT)^2}{2\psi_0^2}-\bigl(1+zg(\theta)\bigr)\frac{\psi_0^2}2=0
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Proposition 3.1, Proposition 3.2, Lemma 5.2, Remark 6.2, Lemma 7.3, Lemma 8.1, Lemma 11.2, Lemma A.2, Lemma A.3, Lemma A.4, Lemma A.5}
+
+\setlean{proved, \leanname{Separatrix.Dynamics.E1_holds}, by the direct proof
+of Section A.7. Lemmas A.2--A.4 for the Fourier modes with the weight $m=|\psi_0|^2(1+|\tanh u|)$
+and its properties (m1)--(m4); the solution $W$ of Lemma A.5 as the explicit limit of the
+iterations, with a majorant independent of $z$, holomorphic in $z$,
+\leanname{Separatrix.Dynamics.lemma_A_5_explicit}; the modes $T_{1,k}=G[A_k]-G[N_k]$ satisfy
+(A.13), so that $T=4\tanh u+\sum_kT_{1,k}e^{ik\theta}$ solves (3.5), with bounds of the modes
+independent of $z$, \leanname{Separatrix.Dynamics.E1_uniform},
+\leanname{Separatrix.Dynamics.HJ_of_modes}; the estimates (3.9) from
+$E^u=\sum_kW_ke^{ik\theta}/\psi_0^2$ and $|\sum_kW_ke^{ik\theta}|\le 2C_Ph|z|\,m\sum_ke^{\sigma|k|}|g_k|$,
+\leanname{Separatrix.Dynamics.E1_of_weight_bound}; the analyticity in $(u,\theta,z)$ by Osgood's
+lemma in three variables (Mathlib proves holomorphic $\Rightarrow$ analytic only in one variable):
+a bounded function holomorphic in each variable separately is continuous and hence analytic,
+\leanname{Separatrix.Dynamics.osgood3}, \leanname{Separatrix.Dynamics.osgood3_of_bounded},
+\leanname{Separatrix.Dynamics.E1_analytic_of_bounded}. The constants: $\sigma=\varrho_1=1$,
+$\kappa_1=\max(1,K_0(R_0+1)\sum_ke^{|k|}|g_k|)$, $h_1=1/\kappa_1$,
+\leanname{Separatrix.Dynamics.E1_solution}}
+\setnodenum{3.1}
+\begin{proposition}[E1; cf.~{\cite[Theorems~4.3 and~4.4]{BFGS12}}]\label{prop:E1}
+\lean{Separatrix.Dynamics.E1Statement, Separatrix.Dynamics.E1_holds}\leanok
+\uses{fml:HJ,fml:A}
+Fix $R_0>0$ and a profile $g$. There exist $\sigma>0$ and $\varrho_1>0$ and, for every
+$\varrho_2>\varrho_1$, constants $\kappa_1,h_1,C_E>0$ such that for $0<h<h_1$
+equation~\eqref{eq:HJ} has a solution $T^u$ analytic in $(u,\theta,z)$ on
+$(D^{\rm loc}\cup D^{\rm out})\times\TT_\sigma\times\{|z|<R_0+1\}$, where
+\begin{equation}\tag{3.8}\label{eq:domains}
+\begin{gathered}
+D^{\rm loc}=\{u:\ \Re u<-\varrho_1\},\\
+D^{\rm out}=\{u:\ |\Im u|<a-\kappa_1h-\Re u,\ \ \Re u>-\varrho_2\},
+\end{gathered}
+\end{equation}
+and for $|z|\le R_0$ the corresponding function $E^u$ satisfies the estimates
+\begin{equation}\tag{3.9}\label{eq:E1}
+\begin{gathered}
+|E^u(u,\theta)|\le C_E|z|h\quad(u\in D^{\rm loc}),\\
+|E^u(u,\theta)|\le C_E|z|h\,\frac{|\cosh u|^2}{|u^2+a^2|^3}\quad(u\in D^{\rm out}).
+\end{gathered}
+\end{equation}
+\end{proposition}
+\bpinfo{5}{Proposition 3.1}{formula (3.5)}{formula (2.7)}{Lemma A.5, Lemma A.4, formula (3.5)}{\S~3.3}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.E2_holds} (\leanname{Separatrix.Main.prop_3_2}), for every family of solutions with the
+properties of (E1). The proof is not the one of \cite{BFGS12}: the iterations of Appendix A are considered at
+$u=ia+h\zeta$, and one passes to the limit $h\to0$ in each of them}
+\setnodenum{3.2}
+\begin{proposition}[E2; {\cite[Theorem~4.16]{BFGS12}}
+and {\cite[Theorem~3.1]{Baldoma06}}]\label{prop:E2}
+\lean{Separatrix.Dynamics.E2Statement, Separatrix.Dynamics.E2_holds, Separatrix.Main.prop_3_2}\leanok
+\uses{fml:A,fml:HJ,prop:E1}
+For the same $R_0$ and $g$, fix angles $\beta_0\in(0,\pi/4)$ and $\beta_2\in(\pi/4,\pi/2)$. There
+exists $\kappa_6\ge\kappa_1$ such that for all $|z|<R_0$, $\theta\in\TT_\sigma$ and every
+$\zeta$ in the sector
+\begin{equation}\tag{3.10}\label{eq:sector}
+S^u=\{\zeta:\ \Im\zeta<-\tan\beta_2\,\Re\zeta-\kappa_6,\ \ \Im\zeta<-\tan\beta_0\,\Re\zeta-\kappa_6\}
+\end{equation}
+the limit
+\begin{equation}\tag{3.11}\label{eq:E2}
+\Phi^u_0(\zeta,\theta;z)=\lim_{h\to0}h^2\,\partial_uT^u(ia+h\zeta,\theta;z)
+\end{equation}
+exists.
+\end{proposition}
+\bpinfo{6}{Proposition 3.2}{---}{formula (2.7), formula (3.5), Proposition 3.1}{---}{---}
+\begin{proof}
+External: [BFGS12, Theorem 4.16] and [Baldoma06, Theorem 3.1]; see Appendix A of the paper.
+\end{proof}

@@ -1,0 +1,338 @@
+\chapter{Section 11. A series for the response of the Stokes constant}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.prop_11_1}, for every $N\ge2$. The functions
+$\hY^{[n]}_{(j)}$, $\hE^{[n]}_{(j)}$ for complex $s$ are \leanname{Separatrix.Laplace.YC},
+\leanname{Separatrix.Laplace.EhatC}; they belong to the class $\mathbb A_N$
+(\leanname{Separatrix.Laplace.prop_11_1_analytic}) and for $N=2$ continue the functions of Definition~1.1
+(\leanname{Separatrix.Laplace.YC_EhatC_ofReal}). Step 4: $\sD\tilde B^\pm=-2p\,\mathcal E^\pm$
+(\leanname{Separatrix.Laplace.LapT.calD_Btser}), the equation for $B^\pm$
+(\leanname{Separatrix.Laplace.LapT.eq_B}), the identification with $w^u$, $w^s$
+(\leanname{Separatrix.Laplace.eq_W_U}, \leanname{Separatrix.Laplace.eq_W_S}). Step 5: the jump
+(\leanname{Separatrix.Laplace.coeff_Btser_jump_mem}) and the limit (\leanname{Separatrix.Laplace.tendsto_jump_dB})}
+\setnodenum{11.1}
+\begin{proposition}\label{thm:S}
+\lean{Separatrix.Main.prop_11_1, Separatrix.Laplace.prop_11_1_analytic, Separatrix.Dynamics.prop_11_1_chiStokes}\leanok
+\uses{def:G}
+Let $M$ be as above, and let $p$ be a real even trigonometric polynomial with zero mean. Then all
+the functions $\hY^{[n]}_{(j)}$ and $\hE^{[n]}_{(j)}$ are analytic in $\Omega_N$, and for every
+$k\ge1$
+\begin{equation}\tag{11.1}\label{eq:S1}
+[t^1]\,[z^k]\,\chi\bigl[z(M+tp)\bigr]=4\pi\sum_m\fc pm\,\hE^{[1-m]}_{(k-1)}(1).
+\end{equation}
+\end{proposition}
+\bpinfo{3}{Proposition 11.1}{---}{Definition 1.1}{formula (8.6), Lemma 11.2, Lemma 11.3, formula (11.6), formula (11.7), formula (11.9), Lemma 11.5, formula (1.13), Definition 1.1, Lemma 11.6, formula (11.15), formula (11.17), Lemma 11.4, Proposition 3.2}{---}
+
+\setnodenum{(11.2)}
+\begin{formula}\label{fml:phi-def}
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.2}\label{eq:phi-def}
+\Phi^b_0=-\frac4{\zeta^{2}}+\varphi^b,\qquad b=u,s.
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Lemma 11.4}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.lemma_11_2}, with $\varphi^u$ the limit (11.2), $\varphi^s$ its
+reflection and $\cJ=\varphi^u-\varphi^s$. For every family of solutions with the properties of (E1):
+\leanname{Separatrix.Dynamics.InnerFam.eq_11_4}. Hypothesis H1 follows,
+\leanname{Separatrix.Dynamics.exists_H1}}
+\setnodenum{11.2}
+\begin{lemma}\label{lem:S1}
+\lean{Separatrix.Main.lemma_11_2, Separatrix.Dynamics.InnerFam.eq_11_4, Separatrix.Dynamics.exists_H1}\leanok
+\uses{prop:E2,def:G,fml:J-def}
+The functions $\varphi^b$ are analytic in $(\zeta,\theta,z)$ on
+$S^b\times\TT_\sigma\times\{|z|<R_0\}$ and satisfy the estimate
+\begin{equation}\tag{11.3}\label{eq:phi-bound}
+|\varphi^b(\zeta,\theta;z)|\le C_0\,|z|\,|\zeta|^{-3},\qquad C_0=\frac{4C_E}{\pi^3},
+\end{equation}
+and the equation
+\begin{equation}\tag{11.4}\label{eq:inner}
+(\partial_\theta+\partial_\zeta)\varphi=\partial_\zeta\bigl(\tfrac18\,\zeta^2\varphi^2\bigr)
++\frac{4zg(\theta)}{\zeta^{3}} .
+\end{equation}
+\end{lemma}
+\bpinfo{3}{Lemma 11.2}{Proposition 3.2}{Definition 1.1, formula (8.6)}{Proposition 3.1, formula (3.5), Proposition 3.2}{\S~3.2}
+
+\setlean{definition \leanname{Separatrix.Laplace.gammaOf} (for real $\theta$); the bound
+$|\gamma^b|\le C_0|z|/(4|x|)$ is \leanname{Separatrix.Laplace.norm_gammaOf_le}}
+\setnodenum{(11.5)}
+\begin{formula}\label{fml:gamma-def}
+\lean{Separatrix.Laplace.gammaOf, Separatrix.Laplace.norm_gammaOf_le}\leanok
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.5}\label{eq:gamma-def}
+\zeta=-ix,\qquad\gamma^b=\tfrac14\,\zeta^2\varphi^b .
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Lemma 11.4}
+
+\setlean{derived from (11.4), \leanname{Separatrix.Laplace.gammaOf_eq},
+\leanname{Separatrix.Laplace.H1.gammaU_eq}, \leanname{Separatrix.Laplace.H1.gammaS_eq}}
+\setnodenum{(11.6)}
+\begin{formula}\label{fml:gamma-eq}
+\lean{Separatrix.Laplace.gammaOf_eq, Separatrix.Laplace.H1.gammaU_eq, Separatrix.Laplace.H1.gammaS_eq}\leanok
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.6}\label{eq:gamma-eq}
+x\bigl[(1-\gamma)\,\gamma_x-i\gamma_\theta\bigr]=2\gamma-\gamma^2+zg .
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Proposition 11.1, Lemma 11.4}
+
+\setlean{proved for real $\theta$, \leanname{Separatrix.Laplace.lemma_11_3}: $d$ is
+holomorphic in $x$, differentiable and $2\pi$-periodic in $\theta$, and $d$, $\partial_xd$ are
+continuous on $S\times\mathbb R$; $S$ is any open connected set containing the two rays}
+\setnodenum{11.3}
+\begin{lemma}[uniqueness]\label{lem:S2}
+\lean{Separatrix.Laplace.lemma_11_3}\leanok
+\uses{def:G,fml:J-def,prop:E2}
+Let $S$ be an open sector of the $x$-plane containing the ray $x\to+\infty$ and a ray along which
+$\Re x\to-\infty$. Let a function $d(x,\theta)$ be analytic on $S\times\TT_{\sigma'}$,
+$|d|\le C/|x|$ and $x(\partial_x-i\partial_\theta)d-2d=0$. Then $d\equiv0$.
+\end{lemma}
+\bpinfo{3}{Lemma 11.3}{---}{Definition 1.1, formula (8.6), Proposition 3.2}{---}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Laplace/Lemma113.lean} along the lines of the paper. The mode
+$d_n(x)=\int_0^{2\pi}e^{-in\theta}d(x,\theta)\,d\theta$ is holomorphic in $x$, and integration by
+parts in $\theta$ gives $x(d_n'+nd_n)=2d_n$. Near a point of the first ray the function
+$d_ne^{nx}/x^2$ has zero derivative, so $d_n=c_nx^2e^{-nx}$ there and, by the identity theorem,
+on all of $S$. The bound along the first ray gives $c_n=0$ for $n\le0$, and along the second ray
+for $n>0$. A continuous periodic function whose Fourier coefficients vanish is zero (Mathlib's
+\texttt{hasSum\_fourier\_series\_of\_summable}). Only real $\theta$ are used. For $d$ analytic on
+$S\times\TT_{\sigma'}$ the hypotheses hold, and $d=0$ for real $\theta$ gives $d\equiv0$ on the
+strip by the identity theorem in $\theta$.
+\end{sloppypar}
+\end{proof}
+
+\setlean{derived from (11.6), \leanname{Separatrix.Laplace.coeffFn_eq},
+\leanname{Separatrix.Laplace.H1.gU_eq}, \leanname{Separatrix.Laplace.H1.gS_eq}; the Taylor
+coefficients are Cauchy integrals over the circle $|z|=R_0/2$, and the sums over $i+l=j$ include
+the terms with $i=0$ or $l=0$, which vanish since $\gamma_0=0$}
+\setnodenum{(11.7)}
+\begin{formula}\label{fml:gamma-j}
+\lean{Separatrix.Laplace.coeffFn_eq, Separatrix.Laplace.H1.gU_eq, Separatrix.Laplace.H1.gS_eq}\leanok
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.7}\label{eq:gamma-j}
+x(\partial_x-i\partial_\theta)\gamma_j-2\gamma_j
+=x\sum_{i+l=j}\gamma_i\,\partial_x\gamma_l-\sum_{i+l=j}\gamma_i\gamma_l+(M+tp)\,\delta_{j1}.
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Proposition 11.1, Lemma 11.4}
+
+\setlean{order by order in $z$, \leanname{Separatrix.Laplace.Sol.eq_11_9}; the polynomial
+structure of $\gamma_j$ in $t$ and formula (11.8) are \leanname{Separatrix.Laplace.Sol.interp} and
+\leanname{Separatrix.Laplace.Sol.eq_11_8}; that $\gamma_j$ is a trigonometric polynomial in
+$\theta$ of degree at most $j\max(\deg M,\deg p)$ is \leanname{Separatrix.Laplace.trigPoly_gU},
+\leanname{Separatrix.Laplace.trigPoly_gS}}
+\setnodenum{(11.9)}
+\begin{formula}\label{fml:linearized}
+\lean{Separatrix.Laplace.Sol.eq_11_9, Separatrix.Laplace.Sol.eq_11_8, Separatrix.Laplace.Sol.interp}\leanok
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.9}\label{eq:linearized}
+x\bigl[(1-v)\,\partial_x-i\partial_\theta\bigr]w=(2-2v+xv_x)\,w+p .
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Proposition 11.1, Lemma 11.4}
+
+\setlean{proved order by order in $z$ for real $x$ beyond the vertices of the sectors,
+\leanname{Separatrix.Laplace.Sol.eq_11_10}, \leanname{Separatrix.Laplace.eq_11_10_family};
+$B^b$ is defined for real $x$, \leanname{Separatrix.Laplace.Sol.B}, with
+$\partial_xB^b=4w^b/x^2$ and $B^b=O(x^{-2})$ (\leanname{Separatrix.Laplace.Sol.hasDerivAt_B},
+\leanname{Separatrix.Laplace.Sol.norm_B_le}); $\partial_\theta B^b$ is taken through the finite
+Fourier expansion of $B^b$ in $\theta$}
+\setnodenum{(11.10)}
+\begin{formula}\label{fml:B-eq}
+\lean{Separatrix.Laplace.Sol.eq_11_10, Separatrix.Laplace.eq_11_10_family}\leanok
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.10}\label{eq:B-eq}
+\bigl[(1-v^b)\,\partial_x-i\partial_\theta\bigr]B^b=-\frac{2p}{x^2} .
+\end{equation}
+\end{formula}
+\fmlinfo{-}{}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.lemma_11_4}; the proof is
+\leanname{Separatrix.Laplace.lemma_11_4_B} for all the profiles $M+tp$, $t$ real}
+\setnodenum{11.4}
+\begin{lemma}[coefficients of $\chi$]\label{lem:S3}
+\lean{Separatrix.Main.lemma_11_4, Separatrix.Laplace.lemma_11_4_B}\leanok
+\uses{def:G,fml:J-def,fml:gamma-eq,fml:gamma-j,fml:linearized,prop:E2}
+For every $k\ge1$
+\begin{equation}\tag{11.11}\label{eq:S3}
+[t^1]\,[z^k]\,\chi\bigl[z(M+tp)\bigr]
+=\lim_{x\to+\infty}\bigl(-i\,e^{x}\bigr)\,\partial_x\bigl[B^u_k-B^s_k\bigr]^{[1]}(x),
+\end{equation}
+where $B^b_k$ is the coefficient of $z^{k-1}$ in the series $B^b$, and $[\,\cdot\,]^{[1]}$
+denotes the first harmonic in $\theta$.
+\end{lemma}
+\bpinfo{3}{Lemma 11.4}{---}{Definition 1.1, formula (8.6), formula (11.6), formula (11.7), formula (11.9), Proposition 3.2}{formula (11.2), formula (11.5), Lemma 8.2}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Laplace/Lemma114.lean} along the lines of the paper. The Taylor
+coefficients in $z$ are Cauchy integrals over the circle $|z|=R_0/2$; since $|\chi_x|\le C_8$ and
+$\chi_x\to\chi[zg]$ pointwise, they converge by dominated convergence (Vitali's theorem is not
+needed). By Fubini, $[z^k]\,\chi_x=-4i\,e^x\,x^{-2}[\gamma^u_k-\gamma^s_k]^{[1]}(x)$. That
+$\gamma_k$ is a polynomial in $t$ of degree at most $k$ is proved in \texttt{Interp.lean} by
+induction on $k$, with the Lagrange interpolation at the nodes $t=0,1,\dots,k$ and
+Lemma~\ref{lem:S2}; the coefficient of $t$ is $w_k$. Hence $[z^k]\,\chi_x$ is the interpolant of
+its values at the nodes, and the limits are taken at the nodes.
+\end{sloppypar}
+\end{proof}
+
+\setlean{proved for every $N>0$: \leanname{Separatrix.Laplace.ClassA.add},
+\leanname{Separatrix.Laplace.ClassA.const_mul}, \leanname{Separatrix.Laplace.ClassA.mul_id}
+(multiplication by polynomials), \leanname{Separatrix.Laplace.ClassA.deriv},
+\leanname{Separatrix.Laplace.ClassA.intZero}, \leanname{Separatrix.Laplace.ClassA.convA},
+\leanname{Separatrix.Laplace.ClassA.div_sub_pow}, \leanname{Separatrix.Laplace.ClassA.dslope}
+(division by $s$, applied $m$ times)}
+\setnodenum{11.5}
+\begin{lemma}\label{lem:S4}
+\lean{Separatrix.Laplace.ClassA.add, Separatrix.Laplace.ClassA.const_mul, Separatrix.Laplace.ClassA.mul_id, Separatrix.Laplace.ClassA.deriv, Separatrix.Laplace.ClassA.intZero, Separatrix.Laplace.ClassA.convA, Separatrix.Laplace.ClassA.div_sub_pow, Separatrix.Laplace.ClassA.dslope}\leanok
+\uses{def:G}
+The class $\mathbb A_N$ is closed under addition, multiplication by polynomials in $s$,
+differentiation, integration $\int_0^s$, convolution, division by $(n-s)^m$ for real $n$ with
+$|n|\ge N$, and division by $s^m$ if the function has a zero of order at least $m$ at zero.
+\end{lemma}
+\bpinfo{2-3}{Lemma 11.5}{---}{Definition 1.1}{---}{---}
+\begin{proof}
+\begin{sloppypar}
+Formalized in \texttt{Separatrix/Laplace/ClassA.lean} along the lines of the paper. The class is
+the structure \texttt{ClassA}: holomorphy in $\Omega_N$ and a bound $C_\delta(1+|s|)^{K_\delta}$
+on each $\Sigma_\delta$. Multiplication by polynomials follows from addition and multiplication by
+constants and by $s$. Integration and convolution are written as $s\int_0^1 f(s\tau)\,d\tau$ and
+$s\int_0^1 f(s\tau)g(s(1-\tau))\,d\tau$; they are holomorphic by differentiation under the integral
+sign (\texttt{differentiableOn\_integral\_param}). For the derivative, Cauchy's inequality is
+applied on the disc of radius $\tfrac12|s|\sin\delta'$, $\delta'=\min(\delta,\pi/2)$, which lies in
+$\Sigma_{\tilde\delta}$ with $\sin\tilde\delta=\tfrac14\sin\delta'$, and, for $|s|\le N/2$, on the
+disc of radius $N/4$. Division by $s^m$ is the $m$-fold application of \texttt{dslope}, which
+divides by $s$ a function vanishing at zero.
+\end{sloppypar}
+\end{proof}
+
+\setlean{proved, with the last paragraph. Item 1: \leanname{Separatrix.Laplace.Lplus_convA},
+\leanname{Separatrix.Laplace.hasDerivAt_Lplus}, \leanname{Separatrix.Laplace.Lplus_mul_x},
+\leanname{Separatrix.Laplace.Lplus_pow_div} and the $\cL^-$ versions. Item 2:
+\leanname{Separatrix.Laplace.ClassA.Lplus_decay}, \leanname{Separatrix.Laplace.ClassA.Lminus_decay}.
+Items 3 and 4, for real $x\ge1$: \leanname{Separatrix.Laplace.lemma_11_6_3},
+\leanname{Separatrix.Laplace.lemma_11_6_4}, and for the derivatives
+\leanname{Separatrix.Laplace.lemma_11_6_3_deriv}, \leanname{Separatrix.Laplace.lemma_11_6_4_deriv}.
+The functions $\hat g(s)/(n-s)$: \leanname{Separatrix.Laplace.ClassA.lapAdm_div_sub},
+\leanname{Separatrix.Laplace.ClassA.Lplus_decay_div_sub},
+\leanname{Separatrix.Laplace.lemma_11_6_3_div_sub}}
+\setnodenum{11.6}
+\begin{lemma}\label{lem:S5}
+\lean{Separatrix.Laplace.Lplus_convA, Separatrix.Laplace.Lminus_convA, Separatrix.Laplace.hasDerivAt_Lplus, Separatrix.Laplace.hasDerivAt_Lminus, Separatrix.Laplace.Lplus_mul_x, Separatrix.Laplace.Lminus_mul_x, Separatrix.Laplace.Lplus_pow_div, Separatrix.Laplace.Lminus_pow_div, Separatrix.Laplace.ClassA.Lplus_decay, Separatrix.Laplace.ClassA.Lminus_decay, Separatrix.Laplace.lemma_11_6_3, Separatrix.Laplace.lemma_11_6_4, Separatrix.Laplace.lemma_11_6_3_deriv, Separatrix.Laplace.lemma_11_6_4_deriv, Separatrix.Laplace.ClassA.lapAdm_div_sub, Separatrix.Laplace.ClassA.Lplus_decay_div_sub, Separatrix.Laplace.ClassA.Lminus_decay_div_sub, Separatrix.Laplace.lemma_11_6_3_div_sub, Separatrix.Laplace.lemma_11_6_3_div_sub_deriv}\leanok
+\uses{def:G}
+Let $\hat f,\hat g\in\mathbb A_N$.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item $\cL^\pm(\hat f*\hat g)=\cL^\pm\hat f\cdot\cL^\pm\hat g$;\quad
+$\partial_x\cL^\pm\hat f=\cL^\pm(-s\hat f)$;\quad
+$x\,\cL^\pm\hat f=\hat f(0)+\cL^\pm(\hat f')$;\quad $\cL^\pm(s^m/m!)=x^{-m-1}$.
+\item If $\hat f(s)=O(s^m)$ at zero, then $|\cL^\pm\hat f(x)|\le C|x|^{-m-1}$ for $|x|\ge1$ in
+every closed subsector of the domain of definition.
+\item As $x\to+\infty$, for any $\delta>0$ we have
+$(\cL^+-\cL^-)\hat f(x)=O\bigl(e^{-(N-\delta)x}\bigr)$.
+\item If $0<n<N$, then
+\begin{equation}\tag{11.12}\label{eq:residue}
+(\cL^+-\cL^-)\Bigl[\frac{\hat g(s)}{n-s}\Bigr](x)=2\pi i\,\hat g(n)\,e^{-nx}
++O\bigl(e^{-(N-\delta)x}\bigr).
+\end{equation}
+\end{enumerate}
+The estimates of items 3 and 4 are preserved under differentiation in $x$. The rules of item~1
+(except the convolution) and the estimate of item~2 also hold for transforms of the form
+$\hat g(s)/(n-s)$ with $\hat g\in\mathbb A_N$, $0<|n|<N$. For them, item~3 holds when $n<0$, since
+the pole lies on the negative half-axis and does not fall between the rays.
+\end{lemma}
+\bpinfo{2-3}{Lemma 11.6}{---}{Definition 1.1}{---}{---}
+\begin{proof}
+\begin{sloppypar}
+Items 1 and 2 are formalized in \texttt{Separatrix/Laplace/Laplace.lean} and
+\texttt{LaplaceConv.lean}. The rules of item~1 are proved for functions that are holomorphic near
+a closed sector and polynomially bounded on it together with the derivative (\texttt{LapAdm}).
+Functions of $\mathbb A_N$ have this property on every closed sector $a\le\arg s\le b$ with
+$0<a\le b<\pi$ or $-\pi<a\le b<0$, and so do the functions $\hat g(s)/(n-s)$ with
+$\hat g\in\mathbb A_N$ and real $n\ne0$ (\texttt{ClassA.lapAdm\_div\_sub}). The transforms are
+integrals along a ray $s=re^{i\vartheta}$. Their independence of $\vartheta$ is proved by
+differentiating in $\vartheta$: the derivative is a boundary term that vanishes, so Cauchy's
+theorem for an unbounded sector is not needed. $\cL^+\hat f(x)$ uses the direction
+$\vartheta^+(x)=\pi/2-\arg(ix)/2$, and $\cL^-\hat f(x)$ the direction $\vartheta^+(-x)-\pi$. The
+convolution rule follows from Mathlib's \texttt{integral\_convolution}, and the rule
+$x\cL\hat f=\hat f(0)+\cL\hat f'$ from integration by parts along the ray. The formula
+$\cL(s^m/m!)=x^{-m-1}$ follows from it by induction on $m$, starting from $\cL1=1/x$. Item 2 is
+stated on the closed sectors $|\arg(\pm ix)|\le\pi-\varepsilon$, and every closed subsector of
+the domain lies in one of them. It is first proved under the bound
+$|\hat f(s)|\le C|s|^m(1+|s|)^K$ on the sector $\varepsilon/2\le\pm\arg s\le\pi-\varepsilon/2$
+(\texttt{Lplus\_decay}). For $\hat f\in\mathbb A_N$ with $\hat f(s)=O(s^m)$ this bound holds,
+which gives item 2 as stated (\texttt{ClassA.Lplus\_decay}).
+
+Items 3 and 4 are formalized in \texttt{LaplaceShift.lean} and \texttt{LaplaceJump.lean}, for
+real $x\ge1$. For real $x>0$ the transforms are the integrals along the rays of directions
+$\pm\pi/4$. The start of each ray is moved from $0$ to $T<N$ along the upper or the lower half of
+the circle with center $T/2$ through $0$ and $T$. The change of the integral is computed by the
+fundamental theorem of calculus in the parameter of the path and along the ray, together with
+Fubini's theorem, so Cauchy's theorem for unbounded domains is again not needed
+(\texttt{rayLFrom\_path}). The two halves form the whole circle. Hence $(\cL^+-\cL^-)\hat f(x)$ is
+the difference of the integrals along the rays from $T$, which is $O(e^{-Tx})$, minus the
+integral over the circle. The latter vanishes by Cauchy's theorem, or equals
+$-2\pi i\,\hat g(n)e^{-nx}$ by Cauchy's integral formula. Taking $T\ge N-\delta$ gives items 3
+and 4. The estimates for the derivatives follow from $\partial_x^k\cL^\pm\hat f=\cL^\pm((-s)^k\hat f)$.
+\end{sloppypar}
+\end{proof}
+
+\setlean{the series $Y^\pm$ with coefficients in $\mathcal H(\Omega)[\ZZ]$, where $\mathcal H(\Omega)$
+are the holomorphic functions on $\Omega=\CC\setminus(\pm i)[0,\infty)$ and the group algebra over $\ZZ$ records
+the modes $e^{in\theta}$, \leanname{Separatrix.Laplace.LapT.Yser}, for $\cL^+$ and $\cL^-$ at once
+(\leanname{Separatrix.Laplace.lapPlus}, \leanname{Separatrix.Laplace.lapMinus}); the operator $\sD$ is
+\leanname{Separatrix.Formal.calD}}
+\setnodenum{(11.13)}
+\begin{formula}\label{fml:Ypm}
+\lean{Separatrix.Laplace.LapT.Yser, Separatrix.Formal.calD}\leanok
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.13}\label{eq:Ypm}
+Y^\pm=\sum_{j\ge1}z^j\sum_ne^{in\theta}\,\cL^\pm\hY^{[n]}_{(j)}(\xi),\qquad
+\sD=\partial_\xi-i\partial_\theta .
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Lemma 12.1}
+
+\setlean{proved together with the equivalent equation (11.14), mode by mode and order by order in
+$z$: \leanname{Separatrix.Laplace.LapT.eq_11_14}, \leanname{Separatrix.Laplace.LapT.eq_11_15}. The identity
+$\partial_s[(n-s)^2\hY^{[n]}]-2(n-s)\hY^{[n]}=\hQ^{[n]}$ is \leanname{Separatrix.Laplace.mode_identity}, and the
+transform of the convolution with the kernel of (1.10) is \leanname{Separatrix.Laplace.LapT.T_kconv}}
+\setnodenum{(11.15)}
+\begin{formula}\label{fml:newton-pm}
+\lean{Separatrix.Laplace.LapT.eq_11_15, Separatrix.Laplace.LapT.eq_11_14}\leanok
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.15}\label{eq:newton-pm}
+(\sD x)^2-x\,\sD^2x=1+zM .
+\end{equation}
+\end{formula}
+\fmlinfo{2}{Proposition 11.1, Lemma 12.1}
+
+\setlean{proved as \leanname{Separatrix.Laplace.eq_11_17_U} and \leanname{Separatrix.Laplace.eq_11_17_S}.
+The compositions with series $Y=O(z)$ are formal Taylor shifts
+(\leanname{Separatrix.Formal.tshift}), and $\mathcal Z^\pm$ is \leanname{Separatrix.Formal.fixZ}. Equation (11.6) for
+$\tilde v^\pm$ follows from (11.14) by \leanname{Separatrix.Formal.newton_to_gamma}. The bound $O(1/|x|)$ holds on
+all of $S^u$ and $S^s$ (\leanname{Separatrix.Laplace.LapT.bound_vt}, \leanname{Separatrix.Laplace.H1.decayU},
+\leanname{Separatrix.Laplace.H1.decayS}). Then Lemma 11.3 and induction on $j$}
+\setnodenum{(11.17)}
+\begin{formula}\label{fml:v-identification}
+\lean{Separatrix.Laplace.eq_11_17_U, Separatrix.Laplace.eq_11_17_S}\leanok
+A displayed formula of Section 11 outside the statements:
+\begin{equation}\tag{11.17}\label{eq:v-identification}
+v^u_j=\tilde v^+_j\ \ \text{on }S^u,\qquad v^s_j=\tilde v^-_j\ \ \text{on }S^s .
+\end{equation}
+\end{formula}
+\fmlinfo{3}{Proposition 11.1}
+
+\setlean{proved for every $N$, \leanname{Separatrix.Laplace.lemma_11_9_N}, and for the real functions of
+Definition~1.1 ($N=2$), \leanname{Separatrix.Borel.lemma_11_9}}
+\setnodenum{11.9}
+\begin{lemma}\label{lem:S6}
+\lean{Separatrix.Laplace.lemma_11_9_N, Separatrix.Borel.lemma_11_9}\leanok
+\uses{def:G}
+If $\fc Mn\ge0$ for all $n$, then $\hY^{[n]}_{(j)}(s)\ge0$ and $\hE^{[n]}_{(j)}(s)\ge0$ for
+$0\le s<N$.
+\end{lemma}
+\bpinfo{2}{Lemma 11.9}{---}{Definition 1.1}{Definition 1.1}{---}
+\begin{proof}
+Formalized in \texttt{Separatrix/Borel/Positivity.lean} for the frequency lattice step $N=2$,
+by induction on $j$ as in the paper. The Lean statement assumes only $\fc Mn\ge0$ for all $n$.
+\end{proof}

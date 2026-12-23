@@ -1,0 +1,72 @@
+\chapter{Section 9. The first variation with respect to the perturbation profile}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Dynamics.lemma_9_1_TSol}; for every family of background
+label trajectories \leanname{Separatrix.Dynamics.lemma_9_1_of_W}. In Steps 3--5 the slow angle and the complex
+frequency are removed by the factor $e^{ij\nu\tau}$, $\tau=u+W$, so Lemma~7.2 is used for one angle only}
+\setnodenum{9.1}
+\begin{lemma}\label{lem:variation-bound}
+\lean{Separatrix.Dynamics.lemma_9_1_TSol, Separatrix.Dynamics.lemma_9_1_of_W}\leanok
+There exist $C_9$ and $h_9>0$ such that for $h<h_9$, $|z|<R_0$ and $|\nu|\le\nu_1$
+\begin{equation}\tag{9.3}\label{eq:variation-bound}
+\sup_{\alpha\in\TT^2_{\rho_2/8}}|R_\phi(0,\alpha)|\le C_9\,L_h .
+\end{equation}
+\end{lemma}
+\bpinfo{4}{Lemma 9.1}{---}{---}{Lemma 5.1, Lemma 5.2, formula (9.4), Lemma 8.1, Lemma 7.2, formula (9.7)}{---}
+
+\setnodenum{(9.4)}
+\begin{formula}\label{fml:P-equation}
+A displayed formula of Section 9 outside the statements:
+\begin{equation}\tag{9.4}\label{eq:P-equation}
+\bigl[(1+E^b)\,\partial_u+\omega\cdot\partial_\alpha\bigr]\mathcal P^b=\tfrac12\,\psi_0^2\,\phi,\qquad b=u,s.
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 9.1}
+
+\setlean{for $n=1$ and $n\ge3$ from formula (7.8) at $y=y_*$ and the bounds of the boundary value,
+the transport factor and the integrand, \leanname{Separatrix.Dynamics.lemma_9_1_step4}}
+\setnodenum{(9.7)}
+\begin{formula}\label{fml:X-jn-bound}
+\lean{Separatrix.Dynamics.lemma_9_1_step4}
+A displayed formula of Section 9 outside the statements:
+\begin{equation}\tag{9.7}\label{eq:X-jn-bound}
+|X_{(j,n)}(0)|\le\frac Ch\,e^{-5\rho_2|n|/24}\Bigl(e^{-|n|(a/h-\kappa_0)}+e^{-a/h}\Bigr).
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 9.1}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.lemma_9_2}}
+\setnodenum{9.2}
+\begin{lemma}\label{lem:variation-limit}
+\lean{Separatrix.Main.lemma_9_2}\leanok
+\uses{prop:E1}
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item The function $G_h$ is analytic, and $|G_h(z)|\le C_{10}$ for $|z|<R_0$, $h<h_9$.
+\item $G_h(z)=\partial_rU_h(zM+rp)\big|_{r=0}$, where $U_h(zM+rp)$ is constructed by
+decomposition~(II).
+\item As $h\to0$ the functions $G_h$ converge locally uniformly on $\CC$ to an entire function,
+which we denote by $G_{M,p}$. Its Taylor coefficients are
+\begin{equation}\tag{9.10}\label{eq:G-taylor}
+[z^{k-1}]\,G_{M,p}=[t^1]\,[z^k]\,\chi\bigl[z(M+tp)\bigr],\qquad k\ge1,
+\end{equation}
+and $[z^k]\,\chi\bigl[z(M+tp)\bigr]$ is a polynomial in $t$ of degree at most $k$.
+\end{enumerate}
+\end{lemma}
+\bpinfo{4}{Lemma 9.2}{---}{Proposition 3.1}{Lemma 9.1, Lemma 5.3, Lemma 6.1, Lemma 6.4, formula (8.7), Lemma 5.2, Remark 6.2, Lemma 8.2, formula (9.11)}{\S~5, \S~6, \S~8}
+
+\setnodenum{(9.11)}
+\begin{formula}\label{fml:Gh-coeff}
+A displayed formula of Section 9 outside the statements:
+\begin{equation}\tag{9.11}\label{eq:Gh-coeff}
+[z^{k-1}]\,G_h=[t^1]\,\mathcal Q_{k,h}(M+tp).
+\end{equation}
+\end{formula}
+\fmlinfo{4}{Lemma 9.2}
+
+\setlean{\textbf{proved without hypotheses}, \leanname{Separatrix.Main.cor_9_4}}
+\setnodenum{9.4}
+\begin{corollary}\label{cor:G-zero}
+\lean{Separatrix.Main.cor_9_4}\leanok
+\uses{prop:E1}
+$G_{M,p}(0)=4\pi\,\fc p1$.
+\end{corollary}
+\bpinfo{4}{Corollary 9.4}{---}{Proposition 3.1}{Lemma 9.2, Proposition 8.6}{---}
