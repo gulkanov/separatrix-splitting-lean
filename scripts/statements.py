@@ -224,7 +224,7 @@ w(grab('Dynamics/Main', 'theorem', 'prop_1_2_ii'))
 w(grab('Dynamics/Prop12Item3', 'theorem', 'prop_1_2_iii'))
 w(r'''## 6. The periodic problem and the Stokes constant
 
-The number $a=\pi/2$, the function $\psi_0=2/\cosh u$, the strip $|\operatorname{Im}\theta|<\sigma$, the domains
+The number $a=\pi/2$, the function $\psi_0=2/\cosh u$, the strip $|\mathrm{Im}\,\theta|<\sigma$, the domains
 $D^{\rm loc}$, $D^{\rm out}$, the Hamilton–Jacobi equation, the function $E^u$ and the sector $S^u$:
 ''')
 w(defn('aSing', 'psi0', 'strip', 'Dloc', 'Dout', 'TrigPoly.evalC', 'HJ', 'Eu', 'sectorU'))
@@ -393,7 +393,7 @@ w(defn('lamK', 'rayS', 'Glam', 'Blam', 'AC', 'Two.eK', 'Two.w0T', 'Two.bil', 'Tw
        'Two.WT', 'Two.NT', 'Two.T1T', 'Two.TF', 'Two.cMf', 'Two.Dsym', 'Separatrix.Dynamics.e2', 'hessM', 'hes11', 'hes12', 'hes22',
        'Two.D11', 'Two.D12', 'Two.D22', 'cosX', 'cosTh', 'c22', 'Dl', 'F22'))
 w(r'''The generating functions for several weak amplitudes, in terms of which the statements of Section 13.1 are written:
-the strip $|\operatorname{Im}\alpha_i|<\sigma$ (`polyStrip`), the shift $\alpha+\omega t$ (`Two.shiftA`), the Fourier
+the strip $|\mathrm{Im}\,\alpha_i|<\sigma$ (`polyStrip`), the shift $\alpha+\omega t$ (`Two.shiftA`), the Fourier
 coefficients of $K-1$ (`cW`), the solution of the Hamilton–Jacobi equation (`FW`), $T^u$, $T^s$, $\mathcal D$ (`TuW`,
 `TsW`, `DW`) and the determinant $F=\det\partial^2_\alpha\mathcal D(0,0)$ (`FdetW`):
 ''')

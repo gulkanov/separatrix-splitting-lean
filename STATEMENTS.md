@@ -637,7 +637,7 @@ theorem prop_1_2_iii :
 
 ## 6. The periodic problem and the Stokes constant
 
-The number $a=\pi/2$, the function $\psi_0=2/\cosh u$, the strip $|\operatorname{Im}\theta|<\sigma$, the domains
+The number $a=\pi/2$, the function $\psi_0=2/\cosh u$, the strip $`|\mathrm{Im}\,\theta|<\sigma`$, the domains
 $D^{\rm loc}$, $D^{\rm out}$, the Hamilton–Jacobi equation, the function $E^u$ and the sector $S^u$:
 
 ```lean
@@ -1674,7 +1674,7 @@ def F22 (μ : ℂ) (h ν : ℝ) (s r : ℂ) : ℂ :=
 ```
 
 The generating functions for several weak amplitudes, in terms of which the statements of Section 13.1 are written:
-the strip $|\operatorname{Im}\alpha_i|<\sigma$ (`polyStrip`), the shift $\alpha+\omega t$ (`Two.shiftA`), the Fourier
+the strip $`|\mathrm{Im}\,\alpha_i|<\sigma`$ (`polyStrip`), the shift $\alpha+\omega t$ (`Two.shiftA`), the Fourier
 coefficients of $K-1$ (`cW`), the solution of the Hamilton–Jacobi equation (`FW`), $T^u$, $T^s$, $\mathcal D$ (`TuW`,
 `TsW`, `DW`) and the determinant $F=\det\partial^2_\alpha\mathcal D(0,0)$ (`FdetW`):
 
